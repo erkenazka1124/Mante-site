@@ -90,7 +90,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Азиатский вкус",
     image: "/kuricapotaicki.jpg",
-    sauces: ["Без соуса", "Острый соус", "Майонез", "Кетчуп"],
   },
   plov: {
     name: "Домашний плов",
@@ -102,7 +101,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Сытный обед",
     image: "/plov.jpg",
-    sauces: ["Без соуса", "Салат Ачичук", "Кетчуп", "Майонез"],
   },
   kuyrdak: {
     name: "Куырдак домашний",
@@ -114,7 +112,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Традиционное",
     image: "/Kuy.jpg",
-    sauces: ["Без соуса", "Кетчуп", "Майонез"],
   },
   cutlets: {
     name: "Домашние котлеты",
@@ -126,7 +123,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Как дома",
     image: "/kotlety.jpg",
-    sauces: ["Без соуса", "Кетчуп", "Майонез", "Сметана"],
   },
   spaghettiChicken: {
     name: "Спагетти с курицей",
@@ -138,7 +134,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Популярное",
     image: "/cpagetty.jpg",
-    sauces: ["Без соуса", "Кетчуп", "Майонез", "Сырный соус"],
   },
   lagman: {
     name: "Домашний лагман",
@@ -150,7 +145,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Популярное",
     image: "/lagman.jpg",
-    sauces: ["Без соуса", "Острый лазджан", "Майонез"],
   },
   frenchChicken: {
     name: "Курица по-французски",
@@ -162,7 +156,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Из духовки",
     image: "/pofrancuzcki.jpg",
-    sauces: ["Без соуса", "Кетчуп", "Майонез", "Чесночный соус"],
   },
   pirozhki: {
     name: "Домашние пирожки",
@@ -174,7 +167,6 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "300 ₸",
     tag: "Свежая выпечка",
     image: "pirozhki.jpg",
-    sauces: ["Без соуса", "Кетчуп", "Майонез", "Сметана"],
   },
  stuffedPeppers: {
     name: "Фаршированный перец и голубцы",
@@ -186,20 +178,17 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 400 ₸",
     tag: "С гарниром",
     image: "perecandgolubcy.jpg", 
-    sauces: ["Без соуса", "Сметана", "Майонез", "Кетчуп"],
     garnishes: ["Пюре", "Гречка", "Рис"],
   },
   nuggetsFries: {
     name: "Наггетсы с фри",
-    description: "Хрустящие куриные наггетсы с золотистым картофелем фри.",
-    fullDescription:
-      "Нежное куриное филе в хрустящей золотистой панировке вместе с порцией горячего, румяного картофеля фри. Идеально с кетчупом или сырным соусом.",
+    description: "Хрустящие наггетсы с картофелем фри. Подаются с кетчупом.",
+fullDescription: "Нежное куриное филе в золотистой панировке с порцией горячего картофеля фри. Подаётся с кетчупом.",,
     ingredients: ["Куриное филе", "Панировка", "Картофель фри", "Соль", "Специи"],
     weight: "350 г",
     price: "1 500 ₸",
     tag: "Хрустящее",
     image: "/naggetcy.jpg",
-    sauces: ["Без соуса", "Кетчуп", "Майонез", "Сырный соус"],
   },
 };
 const WEEKLY_MENU: Record<DayKey, Dish[]> = {
@@ -501,8 +490,6 @@ return (
               style={{ cursor: "pointer", position: "relative", zIndex: 10 }}
             >
               <div className={styles.dishImage}>
-                <img className={styles.photoBack} src={item.image} alt="" />
-<img className={styles.photoFront} src={item.image} alt={item.name} />
                 <span className={styles.dishTag}>{item.tag}</span>
               </div>
 
