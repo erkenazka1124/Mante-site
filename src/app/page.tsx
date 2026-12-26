@@ -497,7 +497,7 @@ return (
       { icon: "🕘", title: "09:00–18:00", text: "Пн–Сб. Воскресенье выходной", color: "#ffd84d" },
       { icon: "🚗", title: "Доставка", text: "По Астане", color: "#6fd3ff" },
     ].map((t) => (
-      <div key={t.title} className={styles.tile} style={{ background: t.color }}>
+      <div key={t.title} className={styles.tile}>
         <span>{t.icon}</span>
         <h3>{t.title}</h3>
         <p>{t.text}</p>

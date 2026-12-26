@@ -1172,21 +1172,21 @@
 .removeButton { background: none; border: 0; cursor: pointer; font-size: 18px; }
 .helpButton { position: fixed; right: 20px; bottom: 20px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--lime); color: #151712; font-size: 26px; font-weight: 800; cursor: pointer; z-index: 900; }
 .helpBox { position: fixed; right: 20px; bottom: 84px; width: min(320px, 90vw); background: var(--card); border: 1px solid #ffffff25; border-radius: 16px; padding: 18px; font-size: 14px; line-height: 1.7; z-index: 900; }
-.aboutUs { padding: 90px 8%; text-align: center; background: radial-gradient(circle at top left, #2c3a17, #171915 60%); }
-.aboutUs h2 { font: 800 clamp(34px, 5vw, 56px)/1.2 'Manrope', sans-serif; margin: 16px 0 36px; }
+.aboutUs { padding: 90px 8%; text-align: center; background: #171915; }
+.aboutUs h2 { font: 800 clamp(34px, 4vw, 52px)/1.2 'Manrope', sans-serif; margin: 16px 0 36px; }
 .aboutUs h2 span { color: var(--lime); }
 .tiles, .socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-.tile { color: #151712; border-radius: 24px; padding: 28px 18px; transition: transform .25s; }
-.tile:hover { transform: translateY(-8px) rotate(-2deg); }
-.tile span { font-size: 46px; }
-.tile h3 { font-size: 20px; margin: 12px 0 6px; }
-.tile p { margin: 0; font-size: 14px; }
-.socials { margin-top: 28px; }
-.page .instaCard, .page .waCard { display: flex; align-items: center; gap: 18px; padding: 28px; border-radius: 24px; color: #fff; text-align: left; transition: transform .25s, box-shadow .25s; }
-.instaCard { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #d62976, #fa7e1e); background-size: 300% 300%; animation: insta 6s ease infinite; }
-.waCard { background: linear-gradient(135deg, #25d366, #0f7a6b); }
-.page .instaCard:hover, .page .waCard:hover { transform: scale(1.03); box-shadow: 0 16px 40px #0008; }
-.instaCard span, .waCard span { font-size: 42px; }
-.instaCard b, .waCard b { display: block; font-size: 22px; }
-.instaCard small, .waCard small { font-size: 14px; }
-@keyframes insta { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.tile { background: var(--card); border: 1px solid #ffffff12; border-radius: 17px; padding: 28px 18px; transition: .25s; }
+.tile:hover { transform: translateY(-4px); border-color: #b6f15b66; }
+.tile span { font-size: 34px; }
+.tile h3 { font-size: 17px; margin: 12px 0 6px; }
+.tile p { margin: 0; font-size: 13px; color: var(--muted); }
+.socials { margin-top: 24px; }
+.page .instaCard, .page .waCard { display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 17px; background: var(--card); border: 1px solid #ffffff12; text-align: left; transition: .25s; }
+.page .instaCard:hover { border-color: #d62976; transform: translateY(-4px); }
+.page .waCard:hover { border-color: #25d366; transform: translateY(-4px); }
+.instaCard span, .waCard span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; font-size: 26px; }
+.instaCard span { background: linear-gradient(45deg, #fa7e1e, #d62976, #4f5bd5); }
+.waCard span { background: #1f8f55; }
+.instaCard b, .waCard b { display: block; font-size: 17px; }
+.instaCard small, .waCard small { font-size: 13px; color: var(--muted); }
