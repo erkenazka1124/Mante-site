@@ -178,17 +178,18 @@ const DISH_CATALOG: Record<string, Dish> = {
     image: "pirozhki.jpg",
     sauces: ["Без соуса", "Кетчуп", "Майонез", "Сметана"],
   },
-  stuffedPeppers: {
-    name: "Фаршированный перец",
-    description: "Сладкий болгарский перец с мясом и рисом в томатной подливе.",
+ stuffedPeppers: {
+    name: "Фаршированный перец и голубцы",
+    description: "Сладкий перец и нежные голубцы с мясом и гарниром на выбор.",
     fullDescription:
-      "Сочные плоды сладкого болгарского перца, фаршированные говядиной, рисом и овощами, тушенные в ароматном домашнем томатно-сметанном соусе.",
-    ingredients: ["Болгарский перец", "Говяжий фарш", "Рис", "Морковь", "Лук", "Томатный соус"],
-    weight: "2 шт. (420 г)",
-    price: "1 500 ₸",
-    tag: "Домашнее",
-    image: "/perecandgolubcy.jpg",
-    sauces: ["Без соуса", "Сметана", "Майонез"],
+      "Домашнее ассорти: сочный сладкий болгарский перец и нежные капустные голубцы с начинкой из говяжьего фарша, риса и овощей, тушенные в ароматной томатно-сметанной подливе. Подаются с гарниром на ваш выбор: пюре, гречка или рис.",
+    ingredients: ["Болгарский перец", "Капуста", "Говяжий фарш", "Рис", "Морковь", "Лук", "Томатная подлива"],
+    weight: "450 г",
+    price: "1 400 ₸",
+    tag: "С гарниром",
+    image: "/manty.jpg", // Замени на своё фото блюда
+    sauces: ["Без соуса", "Сметана", "Майонез", "Кетчуп"],
+    garnishes: ["Пюре", "Гречка", "Рис"],
   },
   nuggetsFries: {
     name: "Наггетсы с фри",
@@ -230,7 +231,6 @@ const WEEKLY_MENU: Record<DayKey, Dish[]> = {
   ],
   thursday: [
     DISH_CATALOG.stuffedPeppers,
-    DISH_CATALOG.golubtsy,
     DISH_CATALOG.cutlets,
     DISH_CATALOG.kazy,
     DISH_CATALOG.brizol,
@@ -482,7 +482,7 @@ return (
 </div>
       
           <div className={styles.menuGrid}>
-            {currentDishes.map((item, index) => (
+            {currentDishes.filter(Boolean).map((item, index) => (
               <article
                 className={styles.dishCard}
                 key={item.name}
