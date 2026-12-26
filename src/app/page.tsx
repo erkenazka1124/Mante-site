@@ -486,17 +486,34 @@ return (
       </section>
      
 {/* ABOUT */}
-<section className={styles.about} id="about">
-  <div className={styles.aboutVisual}><div className={styles.aboutImage}></div></div>
-  <div className={styles.aboutContent}>
-    <span className={styles.sectionLabel}>О НАС</span>
-    <h2>Горячая еда, <span>как дома.</span></h2>
-    <p>MANTÈ готовит домашние блюда из свежих продуктов. Каждый день готовим заново.</p>
-    <p><b>Пн–Сб: 09:00–18:00.</b><br />Воскресенье: выходной.</p>
-    <div className={styles.heroButtons}>
-      <a className={styles.primaryButton} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">WhatsApp</a>
-      <a className={styles.secondaryButton} href="https://instagram.com/ВАШ_АККАУНТ" target="_blank" rel="noreferrer">Instagram</a>
-    </div>
+<section className={styles.aboutUs} id="about">
+  <span className={styles.sectionLabel}>О НАС</span>
+  <h2>Горячая еда, <span>как дома</span></h2>
+
+  <div className={styles.tiles}>
+    {[
+      { icon: "🔥", title: "Горячая и домашняя", text: "Готовим как для своей семьи", color: "#ff8a4c" },
+      { icon: "🥬", title: "Свежее каждый день", text: "Каждый день готовим заново", color: "#b6f15b" },
+      { icon: "🕘", title: "09:00–18:00", text: "Пн–Сб. Воскресенье выходной", color: "#ffd84d" },
+      { icon: "🚗", title: "Доставка", text: "По Астане", color: "#6fd3ff" },
+    ].map((t) => (
+      <div key={t.title} className={styles.tile} style={{ background: t.color }}>
+        <span>{t.icon}</span>
+        <h3>{t.title}</h3>
+        <p>{t.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <div className={styles.socials}>
+    <a className={styles.instaCard} href="https://instagram.com/ВАШ_АККАУНТ" target="_blank" rel="noreferrer">
+      <span>📸</span>
+      <div><b>Мы в Instagram</b><small>@ВАШ_АККАУНТ: фото блюд и меню</small></div>
+    </a>
+    <a className={styles.waCard} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">
+      <span>💬</span>
+      <div><b>Написать в WhatsApp</b><small>Подробности и заказ</small></div>
+    </a>
   </div>
 </section>
 
