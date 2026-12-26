@@ -1160,3 +1160,5 @@
 .logoImg { width: 48px; height: 48px; object-fit: contain; border-radius: 12px; }
 .heroImage { background: url("/hero.jpg") right center / cover; border-radius: 22px; }
 .floatingCard, .imageLabel { display: none; }
+.logoImg { width: 60px; height: 60px; object-fit: cover; border-radius: 50%; }
+.heroNumber { display: none; }
