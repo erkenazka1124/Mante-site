@@ -490,8 +490,7 @@ return (
             >
               <div className={styles.dishImage}>
                 <img src={item.image} alt={item.name} />
-                <span className={styles.dishTag}>{item.tag}</span>
-                <span className={styles.dishNumber}>0{index + 1}</span>
+                <span className={styles.dishTag}>{item.tag}</span> 
               </div>
 
               <div className={styles.dishInfo}>

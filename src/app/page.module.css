@@ -991,3 +991,154 @@
   line-height: 1.5;
   margin-top: 6px;
 }
+
+/* МОДАЛЬНОЕ ОКНО ПРИ НАЖАТИИ НА КАРТОЧКУ */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 12, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 16px;
+}
+
+.modalContent {
+  background: #0f161e;
+  border: 1px solid rgba(212, 225, 87, 0.35);
+  border-radius: 20px;
+  max-width: 520px;
+  width: 100%;
+  padding: 24px;
+  position: relative;
+  color: #ffffff;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(9, 14, 19, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  z-index: 2;
+}
+
+.modalImage {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modalTag {
+  display: inline-block;
+  font-size: 11px;
+  color: #d4e157;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.modalWeight {
+  background: rgba(212, 225, 87, 0.14);
+  color: #d4e157;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.modalFullDesc {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.modalSection {
+  margin-bottom: 18px;
+}
+
+.modalSection h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.ingredientTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ingredientPill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.optionList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.optionBtn,
+.optionBtnActive {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.optionBtn {
+  background: #16202a;
+  border: 1px solid #283645;
+  color: #cbd5e1;
+}
+
+.optionBtnActive {
+  background: rgba(212, 225, 87, 0.16);
+  border: 1px solid #d4e157;
+  color: #d4e157;
+  font-weight: 600;
+}
+
+.modalOrderBtn {
+  width: 100%;
+  padding: 15px;
+  background: #d4e157;
+  color: #090E13;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 6px;
+}
