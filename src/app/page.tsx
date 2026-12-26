@@ -437,9 +437,10 @@ return (
               onClick={() => openDishModal(item)}
               style={{ cursor: "pointer", position: "relative", zIndex: 10 }}
             >
-              <div className={styles.dishImage}>
-                <span className={styles.dishTag}>{item.tag}</span>
-              </div>
+             <div className={styles.dishImage}>
+  <img src={item.image} alt={item.name} />
+  <span className={styles.dishTag}>{item.tag}</span>
+</div>
 
               <div className={styles.dishInfo}>
                 <div>
@@ -602,10 +603,9 @@ return (
     <div className={styles.sheet} onClick={(e) => e.stopPropagation()}>
       <button type="button" className={styles.closeBtn} onClick={() => setActiveDish(null)} aria-label="Закрыть">✕</button>
 
-      <div className={styles.sheetPhoto}>
-        <img className={styles.photoBack} src={activeDish.image} alt="" />
-        <img className={styles.photoFront} src={activeDish.image} alt={activeDish.name} />
-      </div>
+     <div className={styles.sheetPhoto}>
+  <img src={activeDish.image} alt={activeDish.name} />
+</div>
 
       <div className={styles.sheetBody}>
         <span className={styles.modalTag}>{activeDish.tag}</span>
