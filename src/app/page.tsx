@@ -230,6 +230,7 @@ const DISH_INFO: Record<string, { storage: string; fact: string }> = {
 export default function Home() {
   const [activeDish, setActiveDish] = useState<Dish | null>(null);
   const [modalQty, setModalQty] = useState(1);
+  const [cartOpen, setCartOpen] = useState(false);
 const [cart, setCart] = useState<{ name: string; extra: string; price: number; qty: number }[]>([]);
 const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const [selectedSauce, setSelectedSauce] = useState("Без соуса");
@@ -325,11 +326,12 @@ return (
           <a href="#contacts">Контакты</a>
         </nav>
 
-        <a href="#order" className={styles.headerButton}>
-          Заказать <span></span>
-        </a>
-      </header>
-
+      <div className={styles.headerActions}>
+  <a href="#order" className={styles.headerButton}>Заказать</a>
+  <button type="button" className={styles.cartButton} onClick={() => setCartOpen(true)}>
+    🛒 {cart.reduce((s, i) => s + i.qty, 0)}
+  </button>
+</div>
       {/* HERO */}
       <section className={styles.hero} id="home">
         <div className={styles.heroContent}>
@@ -508,78 +510,22 @@ return (
       </section>
 
       {/* ORDER */}
-      <section className={styles.orderSection} id="order">
-        <div className={styles.orderIntro}>
-          <span className={styles.sectionLabel}>БЫСТРО И УДОБНО</span>
-          <h2>
-            Ваш заказ —
-            <br />
-            <span>всего в пару шагов.</span>
-          </h2>
-          <p>
-            Выберите блюдо, укажите соус, оставьте контактные данные и
-            отправьте заявку через WhatsApp.
-          </p>
-
-          <div className={styles.orderSteps}>
-            <span>01 — Выбираете день и блюдо</span>
-            <span>02 — Указываете соус и адрес</span>
-            <span>03 — Отправляете заявку</span>
-          </div>
-        </div>
-
-        <form
-          className={styles.orderForm}
-          onSubmit={(e) => {
-            e.preventDefault();
-           if (!cart.length || !address.trim() || !phone.trim()) return;
-            makeOrder();
-          }}
-        >
-          <h3>
-            Оформить заказ <span>✳️</span>
-          </h3>
-          <p>День меню: {currentDayLabel}</p>
-{cart.length === 0 && <p>Корзина пуста. Выберите блюдо в меню.</p>}
-{cart.map((i, n) => (
-  <div key={i.name + i.extra}>
-    <p>{i.name} {i.extra && `(${i.extra})`}: {i.price * i.qty} ₸</p>
-    <div className={styles.quantity}>
-      <button type="button" onClick={() => changeQty(n, -1)}>−</button>
-      <span>{i.qty}</span>
-      <button type="button" onClick={() => changeQty(n, 1)}>+</button>
+<section className={styles.orderWays} id="order">
+  <span className={styles.sectionLabel}>КАК ЗАКАЗАТЬ</span>
+  <h2>Два простых способа</h2>
+  <div className={styles.wayGrid}>
+    <div className={styles.way}>
+      <h3>1. Через корзину на сайте</h3>
+      <p>Выберите блюда в меню и добавьте их в корзину. Откройте корзину вверху, укажите адрес и телефон и нажмите «Заказать». Готовый заказ откроется в WhatsApp, останется его отправить.</p>
+      <button type="button" className={styles.primaryButton} onClick={() => setCartOpen(true)}>Открыть корзину</button>
+    </div>
+    <div className={styles.way}>
+      <h3>2. Напрямую в WhatsApp</h3>
+      <p>Напишите нам, какие блюда и сколько порций вы хотите, ваш адрес и удобное время. Мы ответим и подтвердим заказ.</p>
+      <a className={styles.primaryButton} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">Написать нам</a>
     </div>
   </div>
-))}
-<h3>Итого: {total} ₸</h3>
-          <label htmlFor="address">Адрес доставки</label>
-          <input
-            id="address"
-            type="text"
-            placeholder="Укажите ваш адрес"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            required
-          />
-
-          <label htmlFor="phone">Номер телефона</label>
-          <input
-            id="phone"
-            type="tel"
-            placeholder="+7 (_) _--"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            required
-          />
-          <button type="submit" className={styles.submitButton}>
-            Отправить заказ <span>↗️</span>
-          </button>
-
-          <small className={styles.formNote}>
-            Нажимая кнопку, вы перейдёте в WhatsApp для отправки заявки.
-          </small>
-        </form>
-      </section>
+</section>
 
       {/* FOOTER */}
       <footer className={styles.footer} id="contacts">
@@ -669,6 +615,38 @@ return (
   <a href="#order" className={styles.primaryButton} style={{ position: "fixed", right: 16, bottom: 16, zIndex: 900 }}>
     Корзина: {cart.reduce((s, i) => s + i.qty, 0)} шт. · {total} ₸
   </a>
+)}
+
+{cartOpen && (
+  <div className={styles.drawerBack} onClick={() => setCartOpen(false)}>
+    <form className={`${styles.orderForm} ${styles.drawer}`} onClick={(e) => e.stopPropagation()}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!cart.length || !address.trim() || !phone.trim()) return;
+        makeOrder();
+      }}>
+      <button type="button" className={styles.closeBtn} onClick={() => setCartOpen(false)}>✕</button>
+      <h3>Корзина</h3>
+
+      {cart.length === 0 && <p>Пока пусто. Выберите блюдо в меню.</p>}
+      {cart.map((i, n) => (
+        <div key={i.name + i.extra} className={styles.cartRow}>
+          <p><b>{i.name}</b> {i.extra && `(${i.extra})`}<br />{i.price * i.qty} ₸</p>
+          <div className={styles.quantity}>
+            <button type="button" onClick={() => changeQty(n, -1)}>−</button>
+            <span>{i.qty}</span>
+            <button type="button" onClick={() => changeQty(n, 1)}>+</button>
+          </div>
+          <button type="button" className={styles.removeButton} onClick={() => changeQty(n, -i.qty)}>🗑</button>
+        </div>
+      ))}
+
+      <h3>Итого: {total} ₸</h3>
+      <input placeholder="Адрес доставки" value={address} onChange={(e) => setAddress(e.target.value)} required />
+      <input type="tel" placeholder="Номер телефона" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+      <button type="submit" className={styles.submitButton} disabled={!cart.length}>Заказать в WhatsApp</button>
+    </form>
+  </div>
 )}
     </main>
   );

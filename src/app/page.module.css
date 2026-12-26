@@ -1162,3 +1162,11 @@
 .floatingCard, .imageLabel { display: none; }
 .logoImg { width: 60px; height: 60px; object-fit: cover; border-radius: 50%; }
 .heroNumber { display: none; }
+.headerActions { display: flex; gap: 10px; align-items: center; }
+.cartButton { border: 1px solid var(--lime); background: transparent; color: var(--white); border-radius: 50px; padding: 13px 18px; cursor: pointer; }
+.drawerBack { position: fixed; inset: 0; background: #000a; z-index: 1100; }
+.drawer { position: absolute; top: 0; right: 0; width: min(420px, 100%); height: 100%; overflow-y: auto; border-radius: 0; }
+.drawer input { margin-top: 10px; }
+.cartRow { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #ffffff15; }
+.cartRow p { flex: 1; font-size: 13px; }
+.removeButton { background: none; border: 0; cursor: pointer; font-size: 18px; }
