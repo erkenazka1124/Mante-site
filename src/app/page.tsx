@@ -13,7 +13,7 @@ interface Dish {
   price: string;
   tag: string;
   image: string;
-  sauces: string[];
+  sauces?: string[];
   garnishes?: string[];
 }
 
@@ -44,7 +44,7 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "Хит продаж",
     image: "/manty.jpg",
-    sauces: ["Без соуса", "Майонез", "Кетчуп", "Чесночный соус", "Сметана"],
+    sauces: ["Без соуса", "Майонез", "Кетчуп",],
   },
   orama: {
     name: "Орама ",
@@ -56,19 +56,18 @@ const DISH_CATALOG: Record<string, Dish> = {
     price: "1 500 ₸",
     tag: "На пару",
     image: "/orama.jpg",
-    sauces: ["Без соуса", "Сметана", "Кетчуп", "Майонез"],
+    sauces: ["Без соуса", "Кетчуп", "Майонез"],
   },
   brizol: {
-    name: "Бризоль с мясом",
-    description: "Нежный яичный блинчик с сочной мясной начинкой внутри.",
+    name: "Бризоль",
+    description: "Нежный куриный фарш в аппетитной яичной оболочке. Золотистый снаружи, сочный внутри — идеальный выбор для сытного обеда!» .",
     fullDescription:
-      "Золотистый яичный блинчик, обжаренный до румяной корочки, с сочной начинкой из приправленного говяжьего фарша, зелени и легкого соуса внутри. Сытное, нежное и очень домашнее блюдо.",
+      "Нежный и сочный бризоль, приготовленный из свежего куриного фарша и яиц. Тонкий слой ароматного куриного мяса обжаривается в яичной смеси до красивой золотистой корочки, сохраняя внутри мягкость и сочность. Блюдо отличается нежной текстурой, приятным домашним вкусом и аппетитным ароматом.",
     ingredients: ["Яйцо куриное", "Говяжий фарш", "Лук", "Чеснок", "Зелень", "Специи"],
     weight: "2 шт. (350 г)",
     price: "1 500 ₸",
     tag: "Сытно",
     image: "/brizol.jpg",
-    sauces: ["Без соуса", "Майонез", "Кетчуп", "Чесночный соус"],
   },
   kazy: {
     name: "Қазы-қарта",
@@ -198,7 +197,7 @@ const DISH_CATALOG: Record<string, Dish> = {
       "Нежное куриное филе в хрустящей золотистой панировке вместе с порцией горячего, румяного картофеля фри. Идеально с кетчупом или сырным соусом.",
     ingredients: ["Куриное филе", "Панировка", "Картофель фри", "Соль", "Специи"],
     weight: "350 г",
-    price: "1 00 ₸",
+    price: "1 500 ₸",
     tag: "Хрустящее",
     image: "/naggetcy.jpg",
     sauces: ["Без соуса", "Кетчуп", "Майонез", "Сырный соус"],
@@ -313,9 +312,9 @@ const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
   const currentDayLabel =
     DAYS.find((d) => d.key === selectedDay)?.label || "Понедельник";
 
-  const openDishModal = (item: Dish) => {
+ const openDishModal = (item: Dish) => {
     setActiveDish(item);
-    setSelectedSauce(item.sauces[0] || "Без соуса");
+    setSelectedSauce(item.sauces ? item.sauces[0] : "");
     setSelectedGarnish(item.garnishes ? item.garnishes[0] : "");
   };
 
@@ -756,25 +755,28 @@ return (
             )}
 
             {/* Выбор соуса */}
-            <div className={styles.modalSection}>
-              <h4>Выберите соус:</h4>
-              <div className={styles.optionList}>
-                {activeDish.sauces.map((sauce) => (
-                  <button
-                    key={sauce}
-                    type="button"
-                    onClick={() => setSelectedSauce(sauce)}
-                    className={
-                      selectedSauce === sauce
-                        ? styles.optionBtnActive
-                        : styles.optionBtn
-                    }
-                  >
-                    {sauce}
-                  </button>
-                ))}
+            {/* Выбор соуса */}
+            {activeDish.sauces && (
+              <div className={styles.modalSection}>
+                <h4>Выберите соус:</h4>
+                <div className={styles.optionList}>
+                  {activeDish.sauces.map((sauce) => (
+                    <button
+                      key={sauce}
+                      type="button"
+                      onClick={() => setSelectedSauce(sauce)}
+                      className={
+                        selectedSauce === sauce
+                          ? styles.optionBtnActive
+                          : styles.optionBtn
+                      }
+                    >
+                      {sauce}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
             <button
               type="button"
               className={styles.modalOrderBtn}
