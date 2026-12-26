@@ -329,8 +329,8 @@ return (
       <div className={styles.headerActions}>
   <a href="#order" className={styles.headerButton}>Заказать</a>
   <button type="button" className={styles.cartButton} onClick={() => setCartOpen(true)}>
-    🛒 {cart.reduce((s, i) => s + i.qty, 0)}
-  </button>
+  Корзина{cart.length > 0 && ` (${cart.reduce((s, i) => s + i.qty, 0)})`}
+</button>
 </div>
     </header>
 
