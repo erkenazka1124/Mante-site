@@ -309,13 +309,9 @@ return (
     <main className={styles.page}>
       {/* HEADER */}
       <header className={styles.header}>
-        <a href="#home" className={styles.logo}>
-          <span className={styles.logoIcon}>✳️</span>
-          <span>
-            MANTE
-            <small>ДОМАШНЯЯ КУХНЯ</small>
-          </span>
-        </a>
+        href="#home" className={styles.logo}
+          <img src="/logo.png" alt="" className={styles.logoImg} />
+            MANTÈ
 
         <nav className={styles.nav}>
           <a href="#home" className={styles.active}>Главная</a>
@@ -410,7 +406,7 @@ return (
             <p>Нажмите на карточку блюда, чтобы посмотреть состав и выбрать соус.</p>
           </div>
 
-          <span className={styles.menuDecoration}>MANTE / 2026</span>
+          <span className={styles.menuDecoration}>MANTÈ / 2026</span>
         </div>
   {/* ПЛАШКА С ТЕКУЩЕЙ ДАТОЙ ВИЗИТА */}
 {todayFormatted && (
@@ -587,7 +583,7 @@ return (
           <a href="#home" className={styles.logo}>
             <span className={styles.logoIcon}>✳️</span>
             <span>
-              MANTE
+              MANTÈ
               <small>ДОМАШНЯЯ КУХНЯ</small>
             </span>
           </a>
@@ -600,7 +596,7 @@ return (
         </div>
 
         <div className={styles.footerBottom}>
-          <span>© 2026 MANTE. Все права защищены.</span>
+          <span>© 2026 MANTÈ. Все права защищены.</span>
           <span>Сделано с любовью ✳️</span>
           <a href="#home">НАВЕРХ ↑</a>
         </div>
