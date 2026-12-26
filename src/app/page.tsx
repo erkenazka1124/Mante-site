@@ -326,7 +326,7 @@ return (
         </nav>
 
         <a href="#order" className={styles.headerButton}>
-          Заказать <span>↗️</span>
+          Заказать <span></span>
         </a>
       </header>
 
@@ -357,7 +357,7 @@ return (
             </a>
 
             <a href="#order" className={styles.secondaryButton}>
-              Быстрый заказ ↗️
+              Быстрый заказ 
             </a>
           </div>
 
