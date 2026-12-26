@@ -398,7 +398,7 @@ return (
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
             </div>
-            <span className={styles.featureArrow}>↗️</span>
+            <span className={styles.featureArrow}></span>
           </article>
         ))}
       </section>
@@ -480,7 +480,7 @@ return (
 
         <div className={styles.menuFooter}>
           <span>КАЖДОЕ БЛЮДО — С ЧАСТИЧКОЙ ДОМАШНЕГО ТЕПЛА</span>
-          <a href="#order">Выбрать блюдо ↗️</a>
+          <a href="#order">Выбрать блюдо </a>
         </div>
       </section>
       {/* ABOUT */}
@@ -543,7 +543,7 @@ return (
           <p>Домашний вкус, который объединяет. Пн–Сб, Вс — выходной.</p>
 
           <a href="#order" className={styles.footerButton}>
-            Сделать заказ ↗️
+            Сделать заказ 
           </a>
         </div>
 
