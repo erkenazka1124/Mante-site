@@ -501,7 +501,8 @@ return (
               style={{ cursor: "pointer", position: "relative", zIndex: 10 }}
             >
               <div className={styles.dishImage}>
-                <img src={item.image} alt={item.name} />
+                <img className={styles.photoBack} src={item.image} alt="" />
+<img className={styles.photoFront} src={item.image} alt={item.name} />
                 <span className={styles.dishTag}>{item.tag}</span>
               </div>
 
@@ -662,35 +663,60 @@ return (
       </footer>
 
    {activeDish && (
-  <div onClick={() => setActiveDish(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, zIndex: 1000 }}>
-    <div onClick={(e) => e.stopPropagation()} className={styles.modalContent}>
-      <button type="button" className={styles.closeBtn} onClick={() => setActiveDish(null)}>✕</button>
-      <img className={styles.modalImage} src={activeDish.image} alt={activeDish.name} />
-      <h3>{activeDish.name} — {activeDish.price}</h3>
-      <p className={styles.modalFullDesc}>{activeDish.fullDescription}</p>
-      <p><b>Состав:</b> {activeDish.ingredients.join(", ")}</p>
-      <p><b>Хранение:</b> {DISH_INFO[activeDish.name.trim()]?.storage}</p>
-      <p><b>Интересный факт:</b> {DISH_INFO[activeDish.name.trim()]?.fact}</p>
+  <div className={styles.modalOverlay} onClick={() => setActiveDish(null)}>
+    <div className={styles.sheet} onClick={(e) => e.stopPropagation()}>
+      <button type="button" className={styles.closeBtn} onClick={() => setActiveDish(null)} aria-label="Закрыть">✕</button>
 
-      {[
-        { list: activeDish.garnishes, value: selectedGarnish, set: setSelectedGarnish },
-        { list: activeDish.sauces, value: selectedSauce, set: setSelectedSauce },
-      ].map((g, n) => g.list && (
-        <div key={n} className={`${styles.optionList} ${styles.modalSection}`}>
-          {g.list.map((o) => (
-            <button key={o} type="button" onClick={() => g.set(o)} className={g.value === o ? styles.optionBtnActive : styles.optionBtn}>{o}</button>
-          ))}
-        </div>
-      ))}
-
-      <div className={styles.quantity}>
-        <button type="button" onClick={() => setModalQty(Math.max(1, modalQty - 1))}>−</button>
-        <span>{modalQty}</span>
-        <button type="button" onClick={() => setModalQty(modalQty + 1)}>+</button>
+      <div className={styles.sheetPhoto}>
+        <img className={styles.photoBack} src={activeDish.image} alt="" />
+        <img className={styles.photoFront} src={activeDish.image} alt={activeDish.name} />
       </div>
-      <button type="button" className={styles.modalOrderBtn} onClick={() => addToCart(activeDish)}>
-        Добавить в корзину — {Number(activeDish.price.replace(/\D/g, "")) * modalQty} ₸
-      </button>
+
+      <div className={styles.sheetBody}>
+        <span className={styles.modalTag}>{activeDish.tag}</span>
+        <h3 className={styles.sheetTitle}>{activeDish.name}</h3>
+        <div className={styles.sheetPrice}>{activeDish.price}</div>
+        <p className={styles.modalFullDesc}>{activeDish.fullDescription}</p>
+
+        <h4 className={styles.sheetLabel}>Состав</h4>
+        <div className={styles.ingredientTags}>
+          {activeDish.ingredients.map((x) => <span key={x} className={styles.ingredientPill}>{x}</span>)}
+        </div>
+
+        <div className={styles.infoBox}>
+          <h4>❄️ Как хранить</h4>
+          <p>{DISH_INFO[activeDish.name.trim()]?.storage}</p>
+        </div>
+        <div className={styles.factBox}>
+          <h4>✨ Интересный факт</h4>
+          <p>{DISH_INFO[activeDish.name.trim()]?.fact}</p>
+        </div>
+
+        {[
+          { title: "Гарнир", list: activeDish.garnishes, value: selectedGarnish, set: setSelectedGarnish },
+          { title: "Соус", list: activeDish.sauces, value: selectedSauce, set: setSelectedSauce },
+        ].map((g) => g.list && (
+          <div key={g.title}>
+            <h4 className={styles.sheetLabel}>{g.title}</h4>
+            <div className={styles.optionList}>
+              {g.list.map((o) => (
+                <button key={o} type="button" onClick={() => g.set(o)} className={g.value === o ? styles.optionBtnActive : styles.optionBtn}>{o}</button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className={styles.sheetBar}>
+        <div className={styles.quantity}>
+          <button type="button" onClick={() => setModalQty(Math.max(1, modalQty - 1))}>−</button>
+          <span>{modalQty}</span>
+          <button type="button" onClick={() => setModalQty(modalQty + 1)}>+</button>
+        </div>
+        <button type="button" className={styles.sheetAdd} onClick={() => addToCart(activeDish)}>
+          В корзину · {Number(activeDish.price.replace(/\D/g, "")) * modalQty} ₸
+        </button>
+      </div>
     </div>
   </div>
 )}
