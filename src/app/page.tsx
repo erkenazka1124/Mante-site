@@ -480,17 +480,17 @@ return (
   })}
 </div>
       
-         <div className={styles.menuGrid}>
-          {currentDishes.filter(Boolean).map((item, index) => (
+       <div className={styles.menuGrid}>
+          {currentDishes.filter(Boolean).map((item) => (
             <article
               className={styles.dishCard}
               key={item.name}
               onClick={() => openDishModal(item)}
-              style={{ cursor: "pointer" }}
+              style={{ cursor: "pointer", position: "relative", zIndex: 10 }}
             >
               <div className={styles.dishImage}>
                 <img src={item.image} alt={item.name} />
-                <span className={styles.dishTag}>{item.tag}</span> 
+                <span className={styles.dishTag}>{item.tag}</span>
               </div>
 
               <div className={styles.dishInfo}>
@@ -682,68 +682,45 @@ return (
         </div>
       </footer>
 
-      {/* МОДАЛЬНОЕ ОКНО ПОДРОБНОГО ОПИСАНИЯ */}
-      {activeDish && (
+   {activeDish && (
         <div
-          className={styles.modalOverlay}
           onClick={() => setActiveDish(null)}
+          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: 1000 }}
         >
           <div
-            className={styles.modalContent}
             onClick={(e) => e.stopPropagation()}
+            style={{ background: "#090E13", color: "#cbd5e1", padding: "20px", borderRadius: "16px", width: "100%", maxWidth: "440px", maxHeight: "90vh", overflowY: "auto" }}
           >
-            <button
-              type="button"
-              className={styles.closeBtn}
-              onClick={() => setActiveDish(null)}
-              aria-label="Закрыть"
-            >
+            <button type="button" onClick={() => setActiveDish(null)} style={{ display: "block", marginLeft: "auto", marginBottom: "8px" }}>
               ✕
             </button>
+            <img src={activeDish.image} alt={activeDish.name} style={{ width: "100%", borderRadius: "12px" }} />
+            <h3>{activeDish.name}</h3>
+            <p>{activeDish.fullDescription}</p>
+            <p>Состав: {activeDish.ingredients.join(", ")}</p>
+            <p>Вес: {activeDish.weight}</p>
 
-            <img
-              src={activeDish.image}
-              alt={activeDish.name}
-              className={styles.modalImage}
-            />
-
-            <div className={styles.modalHeader}>
-              <div>
-                <span className={styles.modalTag}>{activeDish.tag}</span>
-                <h3>{activeDish.name}</h3>
-              </div>
-              <span className={styles.modalWeight}>{activeDish.weight}</span>
-            </div>
-
-            <p className={styles.modalFullDesc}>{activeDish.fullDescription}</p>
-
-            {/* Состав */}
-            <div className={styles.modalSection}>
-              <h4>Состав:</h4>
-              <div className={styles.ingredientTags}>
-                {activeDish.ingredients.map((ing) => (
-                  <span key={ing} className={styles.ingredientPill}>
-                    {ing}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Выбор гарнира (для голубцов) */}
             {activeDish.garnishes && (
-              <div className={styles.modalSection}>
-                <h4>Выберите гарнир:</h4>
-                <div className={styles.optionList}>
+              <div style={{ marginBottom: "18px" }}>
+                <h4 style={{ fontSize: "12px", textTransform: "uppercase", color: "#94a3b8", marginBottom: "8px" }}>
+                  Выберите гарнир:
+                </h4>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                   {activeDish.garnishes.map((g) => (
                     <button
                       key={g}
                       type="button"
                       onClick={() => setSelectedGarnish(g)}
-                      className={
-                        selectedGarnish === g
-                          ? styles.optionBtnActive
-                          : styles.optionBtn
-                      }
+                      style={{
+                        padding: "8px 14px",
+                        borderRadius: "10px",
+                        fontSize: "13px",
+                        cursor: "pointer",
+                        background: selectedGarnish === g ? "rgba(212, 225, 87, 0.2)" : "#16202a",
+                        border: selectedGarnish === g ? "1px solid #d4e157" : "1px solid #283645",
+                        color: selectedGarnish === g ? "#d4e157" : "#cbd5e1",
+                        fontWeight: selectedGarnish === g ? 700 : 400,
+                      }}
                     >
                       {g}
                     </button>
@@ -752,22 +729,28 @@ return (
               </div>
             )}
 
-            {/* Выбор соуса */}
-            {/* Выбор соуса */}
+            {/* Выбор соуса (только для мантов и орамы) */}
             {activeDish.sauces && (
-              <div className={styles.modalSection}>
-                <h4>Выберите соус:</h4>
-                <div className={styles.optionList}>
+              <div style={{ marginBottom: "18px" }}>
+                <h4 style={{ fontSize: "12px", textTransform: "uppercase", color: "#94a3b8", marginBottom: "8px" }}>
+                  Выберите соус:
+                </h4>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                   {activeDish.sauces.map((sauce) => (
                     <button
                       key={sauce}
                       type="button"
                       onClick={() => setSelectedSauce(sauce)}
-                      className={
-                        selectedSauce === sauce
-                          ? styles.optionBtnActive
-                          : styles.optionBtn
-                      }
+                      style={{
+                        padding: "8px 14px",
+                        borderRadius: "10px",
+                        fontSize: "13px",
+                        cursor: "pointer",
+                        background: selectedSauce === sauce ? "rgba(212, 225, 87, 0.2)" : "#16202a",
+                        border: selectedSauce === sauce ? "1px solid #d4e157" : "1px solid #283645",
+                        color: selectedSauce === sauce ? "#d4e157" : "#cbd5e1",
+                        fontWeight: selectedSauce === sauce ? 700 : 400,
+                      }}
                     >
                       {sauce}
                     </button>
@@ -775,16 +758,23 @@ return (
                 </div>
               </div>
             )}
+
             <button
               type="button"
-              className={styles.modalOrderBtn}
               onClick={() =>
-                handleSelectForOrder(
-                  activeDish.name,
-                  selectedSauce,
-                  selectedGarnish
-                )
+                handleSelectForOrder(activeDish.name, selectedSauce, selectedGarnish)
               }
+              style={{
+                width: "100%",
+                padding: "14px",
+                backgroundColor: "#d4e157",
+                color: "#090E13",
+                fontWeight: 700,
+                border: "none",
+                borderRadius: "12px",
+                fontSize: "16px",
+                cursor: "pointer",
+              }}
             >
               Заказать за {activeDish.price} ↗️
             </button>
