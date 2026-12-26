@@ -236,6 +236,7 @@ const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const [selectedSauce, setSelectedSauce] = useState("Без соуса");
   const [selectedGarnish, setSelectedGarnish] = useState("");
   const [selectedFilling, setSelectedFilling] = useState("");
+  const [helpOpen, setHelpOpen] = useState(false);
 
   const [dish, setDish] = useState("Домашние манты");
   const [orderSauce, setOrderSauce] = useState("Без соуса");
@@ -321,7 +322,7 @@ return (
       <nav className={styles.nav}>
           <a href="#home" className={styles.active}>Главная</a>
           <a href="#menu">Меню</a>
-          <a href="#advantages">Преимущества</a>
+          <a href="#about">О нас</a>
           <a href="#order">Заказ</a>
           <a href="#contacts">Контакты</a>
         </nav>
@@ -483,33 +484,21 @@ return (
           <a href="#order">Выбрать блюдо </a>
         </div>
       </section>
-      {/* ABOUT */}
-      <section className={styles.about}>
-        <div className={styles.aboutVisual}>
-          <div className={styles.aboutImage}></div>
-          <span className={styles.aboutStamp}>MADE WITH LOVE ✳️</span>
-        </div>
-
-        <div className={styles.aboutContent}>
-          <span className={styles.sectionLabel}>НАША ФИЛОСОФИЯ</span>
-          <h2>
-            Не просто еда.
-            <br />
-            <span>А вкус дома.</span>
-          </h2>
-          <p>
-            Мы верим, что хорошая еда начинается с качественных продуктов,
-            внимания к деталям и искренней заботы.
-          </p>
-          <p>
-            Именно поэтому мы готовим домашние блюда, которые дарят уют и
-            напоминают о самых тёплых моментах.
-          </p>
-          <a href="#menu" className={styles.textLink}>
-            Познакомиться с меню <span>→</span>
-          </a>
-        </div>
-      </section>
+     
+{/* ABOUT */}
+<section className={styles.about} id="about">
+  <div className={styles.aboutVisual}><div className={styles.aboutImage}></div></div>
+  <div className={styles.aboutContent}>
+    <span className={styles.sectionLabel}>О НАС</span>
+    <h2>Горячая еда, <span>как дома.</span></h2>
+    <p>MANTÈ готовит домашние блюда из свежих продуктов. Каждый день готовим заново.</p>
+    <p><b>Пн–Сб: 09:00–18:00.</b><br />Воскресенье: выходной.</p>
+    <div className={styles.heroButtons}>
+      <a className={styles.primaryButton} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">WhatsApp</a>
+      <a className={styles.secondaryButton} href="https://instagram.com/ВАШ_АККАУНТ" target="_blank" rel="noreferrer">Instagram</a>
+    </div>
+  </div>
+</section>
 
       {/* ORDER */}
 <section className={styles.orderWays} id="order">
@@ -648,6 +637,20 @@ return (
       <input type="tel" placeholder="Номер телефона" value={phone} onChange={(e) => setPhone(e.target.value)} required />
       <button type="submit" className={styles.submitButton} disabled={!cart.length}>Заказать в WhatsApp</button>
     </form>
+  </div>
+)}
+
+<button type="button" className={styles.helpButton} onClick={() => setHelpOpen(!helpOpen)} aria-label="Помощь">?</button>
+{helpOpen && (
+  <div className={styles.helpBox}>
+    <b>Как заказать</b>
+    <ol>
+      <li>Выберите день недели в меню.</li>
+      <li>Нажмите на блюдо и добавьте его в корзину.</li>
+      <li>Нажмите «Корзина» вверху.</li>
+      <li>Укажите адрес и телефон, нажмите «Заказать».</li>
+      <li>Отправьте сообщение в WhatsApp.</li>
+    </ol>
   </div>
 )}
     </main>
