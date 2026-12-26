@@ -74,12 +74,11 @@ const DISH_CATALOG: Record<string, Dish> = {
     description: "Традиционный деликатес из отборной конины.",
     fullDescription:
       "Настоящий казахский деликатес, приготовленный по традиционной технологии. Нежное, ароматное мясо конины, томленое до идеальной мягкости. Подается нарезанным аккуратными ломтиками.",
-    ingredients: ["Конина (қазы, қарта)", "Чеснок", "Черный перец", "Соль", "Лавровый лист"],
-    weight: "300 г",
+    ingredients: ["Конина (қазы, қарта)", "Яйцо", "Огурец", "Помидор", "Картофель","Черный перец", "Соль", ],
+    weight: "400 г",
     price: "1 500 ₸",
     tag: "Деликатес",
     image: "/kazy-karta.jpg",
-    sauces: ["Без соуса", "Горчица", "Чесночный соус"],
   },
   thaiChicken: {
     name: "Курица по-тайски",
@@ -274,6 +273,9 @@ const features = [
 
 export default function Home() {
   const [activeDish, setActiveDish] = useState<Dish | null>(null);
+  const [modalQty, setModalQty] = useState(1);
+const [cart, setCart] = useState<{ name: string; extra: string; price: number; qty: number }[]>([]);
+const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const [selectedSauce, setSelectedSauce] = useState("Без соуса");
   const [selectedGarnish, setSelectedGarnish] = useState("");
 
@@ -317,6 +319,17 @@ const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
     setSelectedSauce(item.sauces ? item.sauces[0] : "");
     setSelectedGarnish(item.garnishes ? item.garnishes[0] : "");
   };
+
+  const addToCart = (item: Dish) => {
+  const extra = [item.garnishes ? selectedGarnish : "", item.sauces ? selectedSauce : ""].filter(Boolean).join(", ");
+  const price = Number(item.price.replace(/\D/g, ""));
+  setCart((prev) =>
+    prev.some((i) => i.name === item.name && i.extra === extra)
+      ? prev.map((i) => (i.name === item.name && i.extra === extra ? { ...i, qty: i.qty + modalQty } : i))
+      : [...prev, { name: item.name, extra, price, qty: modalQty }]
+  );
+  setActiveDish(null);
+};
 
   const handleSelectForOrder = (
     itemName: string,
