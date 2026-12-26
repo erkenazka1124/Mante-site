@@ -186,7 +186,7 @@ const DISH_CATALOG: Record<string, Dish> = {
     weight: "450 г",
     price: "1 400 ₸",
     tag: "С гарниром",
-    image: "/perecandgolubcy.jpg", 
+    image: "perecandgolubcy.jpg", 
     sauces: ["Без соуса", "Сметана", "Майонез", "Кетчуп"],
     garnishes: ["Пюре", "Гречка", "Рис"],
   },
