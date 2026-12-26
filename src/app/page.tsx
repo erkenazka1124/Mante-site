@@ -271,6 +271,23 @@ const features = [
   },
 ];
 
+const DISH_INFO: Record<string, { storage: string; fact: string }> = {
+  "Домашние манты": { storage: "В холодильнике до 24 часов, разогревать на пару.", fact: "Считается, что слово «манты» родственно китайскому «маньтоу», хотя сегодня так называют булочку без начинки." },
+  "Орама": { storage: "В холодильнике до 24 часов, разогревать на пару.", fact: "Название происходит от казахского «орау», то есть «заворачивать»." },
+  "Бризоль": { storage: "В холодильнике до 24 часов.", fact: "Яичная оболочка схватывается за считаные минуты и помогает удержать сок внутри." },
+  "Қазы-қарта": { storage: "В холодильнике при +2…+6 °C до 24 часов. Салат съесть сразу.", fact: "В конском жире больше ненасыщенных жирных кислот, чем в говяжьем." },
+  "Курица по-тайски": { storage: "В холодильнике до 24 часов.", fact: "В Таиланде такие блюда обычно едят ложкой и вилкой, а не палочками." },
+  "Домашний плов": { storage: "В холодильнике до 24 часов.", fact: "Узбекская культура плова внесена в список нематериального наследия ЮНЕСКО." },
+  "Куырдак домашний": { storage: "В холодильнике до 24 часов.", fact: "Название связано с казахским «қуыру», то есть «жарить»." },
+  "Домашние котлеты": { storage: "В холодильнике до 24 часов.", fact: "Французская côtelette изначально была куском мяса на косточке, а не из фарша." },
+  "Спагетти с курицей": { storage: "В холодильнике до 24 часов.", fact: "Слово «спагетти» происходит от итальянского spago: «верёвочка»." },
+  "Домашний лагман": { storage: "В холодильнике до 24 часов, лапшу лучше отдельно от подливы.", fact: "Считается, что название «лагман» происходит от китайского «ламянь»: «тянутая лапша»." },
+  "Курица по-французски": { storage: "В холодильнике до 24 часов.", fact: "Прародителем блюда считают «телятину по-орловски», придуманную французским поваром." },
+  "Домашние пирожки": { storage: "До суток в холодильнике, перед едой подогреть.", fact: "Слово «пирожки» часто связывают со словом «пир»." },
+  "Фаршированный перец и голубцы": { storage: "В холодильнике до 24 часов.", fact: "Название «голубцы» часто связывают со словом «голубь»." },
+  "Наггетсы с фри": { storage: "Лучше съесть сразу, в холодильнике до 24 часов.", fact: "Популярный рецепт наггетсов разработал в 1960-х учёный Роберт Бейкер из Корнеллского университета." },
+};
+
 export default function Home() {
   const [activeDish, setActiveDish] = useState<Dish | null>(null);
   const [modalQty, setModalQty] = useState(1);
@@ -318,6 +335,7 @@ const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
     setActiveDish(item);
     setSelectedSauce(item.sauces ? item.sauces[0] : "");
     setSelectedGarnish(item.garnishes ? item.garnishes[0] : "");
+    setModalQty(1);
   };
 
   const addToCart = (item: Dish) => {
@@ -331,36 +349,17 @@ const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
   setActiveDish(null);
 };
 
-  const handleSelectForOrder = (
-    itemName: string,
-    sauceName: string,
-    garnishName = ""
-  ) => {
-    setDish(itemName);
-    setOrderSauce(sauceName);
-    setOrderGarnish(garnishName);
-    setActiveDish(null);
-    document.getElementById("order")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
+const changeQty = (index: number, delta: number) =>
+  setCart((prev) =>
+    prev.map((i, n) => (n === index ? { ...i, qty: i.qty + delta } : i)).filter((i) => i.qty > 0)
+  );
 
-  const makeOrder = () => {
-    const garnishLine = orderGarnish ? `\nГарнир: ${orderGarnish}`: "";
-    const message = `Здравствуйте! Хочу заказать (${currentDayLabel}):
-Блюдо: ${dish}${garnishLine}
-Соус: ${orderSauce}
-Количество: ${quantity}
-Адрес: ${address}
-Телефон: ${phone}`;
 
-    const whatsappNumber = "77073123580";
-
-    window.open(
-      `https://wa.me{whatsappNumber}?text=${encodeURIComponent(message)}`,
-      "_blank"
-    );
-  };
+ const makeOrder = () => {
+  const lines = cart.map((i) => `• ${i.name}${i.extra ? ` (${i.extra})` : ""} × ${i.qty} = ${i.price * i.qty} ₸`).join("\n");
+  const message = `Здравствуйте! Хочу заказать (${currentDayLabel}):\n${lines}\nИтого: ${total} ₸\nАдрес: ${address}\nТелефон: ${phone}`;
+  window.open(`https://wa.me/77073123580?text=${encodeURIComponent(message)}`, "_blank");
+};
 return (
     <main className={styles.page}>
       {/* HEADER */}
@@ -588,7 +587,7 @@ return (
           className={styles.orderForm}
           onSubmit={(e) => {
             e.preventDefault();
-            if (!address.trim() || !phone.trim()) return;
+           if (!cart.length || !address.trim() || !phone.trim()) return;
             makeOrder();
           }}
         >
@@ -596,51 +595,18 @@ return (
             Оформить заказ <span>✳️</span>
           </h3>
           <p>День меню: {currentDayLabel}</p>
-
-          <label htmlFor="dish">Выберите блюдо</label>
-          <select
-            id="dish"
-            value={dish}
-            onChange={(e) => setDish(e.target.value)}
-          >
-            {Object.values(DISH_CATALOG).map((item) => (
-              <option key={item.name} value={item.name}>
-                {item.name} — {item.price}
-              </option>
-            ))}
-          </select>
-
-          <label htmlFor="sauce">Выберите соус</label>
-          <select
-            id="sauce"
-            value={orderSauce}
-            onChange={(e) => setOrderSauce(e.target.value)}
-          >
-            <option value="Без соуса">Без соуса</option>
-            <option value="Кетчуп">Кетчуп</option>
-            <option value="Майонез">Майонез</option>
-            <option value="Чесночный соус">Чесночный соус</option>
-            <option value="Сметана">Сметана</option>
-            <option value="Сырный соус">Сырный соус</option>
-          </select>
-
-          <label htmlFor="quantity">Количество порций</label>
-          <div className={styles.quantity}>
-            <button
-              type="button"
-              onClick={() => setQuantity(Math.max(1, quantity - 1))}
-            >
-              −
-            </button>
-            <span>{quantity}</span>
-            <button
-              type="button"
-              onClick={() => setQuantity(quantity + 1)}
-            >
-              +
-            </button>
-          </div>
-
+{cart.length === 0 && <p>Корзина пуста. Выберите блюдо в меню.</p>}
+{cart.map((i, n) => (
+  <div key={i.name + i.extra}>
+    <p>{i.name} {i.extra && `(${i.extra})`}: {i.price * i.qty} ₸</p>
+    <div className={styles.quantity}>
+      <button type="button" onClick={() => changeQty(n, -1)}>−</button>
+      <span>{i.qty}</span>
+      <button type="button" onClick={() => changeQty(n, 1)}>+</button>
+    </div>
+  </div>
+))}
+<h3>Итого: {total} ₸</h3>
           <label htmlFor="address">Адрес доставки</label>
           <input
             id="address"
@@ -696,104 +662,44 @@ return (
       </footer>
 
    {activeDish && (
-        <div
-          onClick={() => setActiveDish(null)}
-          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: 1000 }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{ background: "#090E13", color: "#cbd5e1", padding: "20px", borderRadius: "16px", width: "100%", maxWidth: "440px", maxHeight: "90vh", overflowY: "auto" }}
-          >
-            <button type="button" onClick={() => setActiveDish(null)} style={{ display: "block", marginLeft: "auto", marginBottom: "8px" }}>
-              ✕
-            </button>
-            <img src={activeDish.image} alt={activeDish.name} style={{ width: "100%", borderRadius: "12px" }} />
-            <h3>{activeDish.name}</h3>
-            <p>{activeDish.fullDescription}</p>
-            <p>Состав: {activeDish.ingredients.join(", ")}</p>
-            <p>Вес: {activeDish.weight}</p>
+  <div onClick={() => setActiveDish(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, zIndex: 1000 }}>
+    <div onClick={(e) => e.stopPropagation()} className={styles.modalContent}>
+      <button type="button" className={styles.closeBtn} onClick={() => setActiveDish(null)}>✕</button>
+      <img className={styles.modalImage} src={activeDish.image} alt={activeDish.name} />
+      <h3>{activeDish.name} — {activeDish.price}</h3>
+      <p className={styles.modalFullDesc}>{activeDish.fullDescription}</p>
+      <p><b>Состав:</b> {activeDish.ingredients.join(", ")}</p>
+      <p><b>Хранение:</b> {DISH_INFO[activeDish.name.trim()]?.storage}</p>
+      <p><b>Интересный факт:</b> {DISH_INFO[activeDish.name.trim()]?.fact}</p>
 
-            {activeDish.garnishes && (
-              <div style={{ marginBottom: "18px" }}>
-                <h4 style={{ fontSize: "12px", textTransform: "uppercase", color: "#94a3b8", marginBottom: "8px" }}>
-                  Выберите гарнир:
-                </h4>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                  {activeDish.garnishes.map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      onClick={() => setSelectedGarnish(g)}
-                      style={{
-                        padding: "8px 14px",
-                        borderRadius: "10px",
-                        fontSize: "13px",
-                        cursor: "pointer",
-                        background: selectedGarnish === g ? "rgba(212, 225, 87, 0.2)" : "#16202a",
-                        border: selectedGarnish === g ? "1px solid #d4e157" : "1px solid #283645",
-                        color: selectedGarnish === g ? "#d4e157" : "#cbd5e1",
-                        fontWeight: selectedGarnish === g ? 700 : 400,
-                      }}
-                    >
-                      {g}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Выбор соуса (только для мантов и орамы) */}
-            {activeDish.sauces && (
-              <div style={{ marginBottom: "18px" }}>
-                <h4 style={{ fontSize: "12px", textTransform: "uppercase", color: "#94a3b8", marginBottom: "8px" }}>
-                  Выберите соус:
-                </h4>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                  {activeDish.sauces.map((sauce) => (
-                    <button
-                      key={sauce}
-                      type="button"
-                      onClick={() => setSelectedSauce(sauce)}
-                      style={{
-                        padding: "8px 14px",
-                        borderRadius: "10px",
-                        fontSize: "13px",
-                        cursor: "pointer",
-                        background: selectedSauce === sauce ? "rgba(212, 225, 87, 0.2)" : "#16202a",
-                        border: selectedSauce === sauce ? "1px solid #d4e157" : "1px solid #283645",
-                        color: selectedSauce === sauce ? "#d4e157" : "#cbd5e1",
-                        fontWeight: selectedSauce === sauce ? 700 : 400,
-                      }}
-                    >
-                      {sauce}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() =>
-                handleSelectForOrder(activeDish.name, selectedSauce, selectedGarnish)
-              }
-              style={{
-                width: "100%",
-                padding: "14px",
-                backgroundColor: "#d4e157",
-                color: "#090E13",
-                fontWeight: 700,
-                border: "none",
-                borderRadius: "12px",
-                fontSize: "16px",
-                cursor: "pointer",
-              }}
-            >
-              Заказать за {activeDish.price} ↗️
-            </button>
-          </div>
+      {[
+        { list: activeDish.garnishes, value: selectedGarnish, set: setSelectedGarnish },
+        { list: activeDish.sauces, value: selectedSauce, set: setSelectedSauce },
+      ].map((g, n) => g.list && (
+        <div key={n} className={`${styles.optionList} ${styles.modalSection}`}>
+          {g.list.map((o) => (
+            <button key={o} type="button" onClick={() => g.set(o)} className={g.value === o ? styles.optionBtnActive : styles.optionBtn}>{o}</button>
+          ))}
         </div>
-      )}
+      ))}
+
+      <div className={styles.quantity}>
+        <button type="button" onClick={() => setModalQty(Math.max(1, modalQty - 1))}>−</button>
+        <span>{modalQty}</span>
+        <button type="button" onClick={() => setModalQty(modalQty + 1)}>+</button>
+      </div>
+      <button type="button" className={styles.modalOrderBtn} onClick={() => addToCart(activeDish)}>
+        Добавить в корзину — {Number(activeDish.price.replace(/\D/g, "")) * modalQty} ₸
+      </button>
+    </div>
+  </div>
+)}
+
+{cart.length > 0 && !activeDish && (
+  <a href="#order" className={styles.primaryButton} style={{ position: "fixed", right: 16, bottom: 16, zIndex: 900 }}>
+    Корзина: {cart.reduce((s, i) => s + i.qty, 0)} шт. · {total} ₸
+  </a>
+)}
     </main>
   );
 }
