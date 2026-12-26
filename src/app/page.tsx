@@ -231,7 +231,8 @@ export default function Home() {
   const [activeDish, setActiveDish] = useState<Dish | null>(null);
   const [modalQty, setModalQty] = useState(1);
   const [cartOpen, setCartOpen] = useState(false);
-const [cart, setCart] = useState<{ name: string; extra: string; price: number; qty: number }[]>([]);
+const [cart, setCart] = useState<{ name: string; extra: string; price: number; qty: number; image?: string }[]>([]);
+const [delivery, setDelivery] = useState(true);
 const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const [selectedSauce, setSelectedSauce] = useState("Без соуса");
   const [selectedGarnish, setSelectedGarnish] = useState("");
@@ -285,13 +286,14 @@ const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
   const extra = [
   item.fillings ? selectedFilling : "",
   item.garnishes ? selectedGarnish : "",
+
   item.sauces ? selectedSauce : "",
 ].filter(Boolean).join(", ");
   const price = Number(item.price.replace(/\D/g, ""));
   setCart((prev) =>
     prev.some((i) => i.name === item.name && i.extra === extra)
       ? prev.map((i) => (i.name === item.name && i.extra === extra ? { ...i, qty: i.qty + modalQty } : i))
-      : [...prev, { name: item.name, extra, price, qty: modalQty }]
+          : [...prev, { name: item.name, extra, price, qty: modalQty, image: item.image }]
   );
   setActiveDish(null);
 };
@@ -302,9 +304,10 @@ const changeQty = (index: number, delta: number) =>
   );
 
 
- const makeOrder = () => {
+const makeOrder = () => {
   const lines = cart.map((i) => `• ${i.name}${i.extra ? ` (${i.extra})` : ""} × ${i.qty} = ${i.price * i.qty} ₸`).join("\n");
-  const message = `Здравствуйте! Хочу заказать (${currentDayLabel}):\n${lines}\nИтого: ${total} ₸\nАдрес: ${address}\nТелефон: ${phone}`;
+  const where = delivery ? `Доставка: ${address}` : "Самовывоз";
+  const message = `Здравствуйте! Мой заказ:\n${lines}\nИтого: ${total} ₸\n${where}\nТелефон: ${phone}`;
   window.open(`https://wa.me/77073123580?text=${encodeURIComponent(message)}`, "_blank");
 };
 return (
@@ -488,7 +491,9 @@ return (
 {/* ABOUT */}
 <section className={styles.aboutUs} id="about">
   <span className={styles.sectionLabel}>О НАС</span>
-  <h2>Горячая еда, <span>как дома</span></h2>
+  <h2>О нашей <span>кухне</span></h2>
+<p>Мы готовим настоящую домашнюю еду, такую, какую делают для своей семьи. Никаких полуфабрикатов и вчерашних заготовок: каждое утро начинаем со свежих продуктов.</p>
+<p>Сочные манты, қазы-қарта, қуырдақ и домашние обеды с гарнирами на выбор. Меню меняется по дням недели, чтобы обеды не приедались.</p>
 
   <div className={styles.tiles}>
     {[
@@ -533,6 +538,15 @@ return (
       <a className={styles.primaryButton} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">Написать нам</a>
     </div>
   </div>
+</section>
+
+<section className={styles.appBlock}>
+  <div>
+    <h2>Скачайте наше приложение</h2>
+    <p><b>Android:</b> в Chrome нажмите ⋮ → «Добавить на главный экран».</p>
+    <p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран „Домой“».</p>
+  </div>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://https://mante-site.vercel.app/" alt="QR-код сайта" />
 </section>
 
       {/* FOOTER */}
@@ -628,31 +642,46 @@ return (
 {cartOpen && (
   <div className={styles.drawerBack} onClick={() => setCartOpen(false)}>
     <form className={`${styles.orderForm} ${styles.drawer}`} onClick={(e) => e.stopPropagation()}
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!cart.length || !address.trim() || !phone.trim()) return;
-        makeOrder();
-      }}>
-      <button type="button" className={styles.closeBtn} onClick={() => setCartOpen(false)}>✕</button>
-      <h3>Корзина</h3>
+      onSubmit={(e) => { e.preventDefault(); if (cart.length) makeOrder(); }}>
+      <div className={styles.cartHead}>
+        <h3>Мой заказ</h3>
+        <button type="button" onClick={() => setCart([])} aria-label="Очистить">🗑</button>
+        <button type="button" onClick={() => setCartOpen(false)} aria-label="Закрыть">✕</button>
+      </div>
+      <div className={styles.tabs}>
+        <button type="button" className={delivery ? styles.tabOn : ""} onClick={() => setDelivery(true)}>Доставка</button>
+        <button type="button" className={!delivery ? styles.tabOn : ""} onClick={() => setDelivery(false)}>Самовывоз</button>
+      </div>
+      {delivery && <input placeholder="📍 Адрес доставки" value={address} onChange={(e) => setAddress(e.target.value)} required />}
 
-      {cart.length === 0 && <p>Пока пусто. Выберите блюдо в меню.</p>}
+      {cart.length === 0 && <p>Корзина пока пустая.</p>}
       {cart.map((i, n) => (
         <div key={i.name + i.extra} className={styles.cartRow}>
-          <p><b>{i.name}</b> {i.extra && `(${i.extra})`}<br />{i.price * i.qty} ₸</p>
+          <img src={i.image} alt={i.name} />
+          <div>
+            <p><b>{i.name}</b><br />{i.extra}<br />{i.price * i.qty} ₸</p>
+          </div>
           <div className={styles.quantity}>
             <button type="button" onClick={() => changeQty(n, -1)}>−</button>
             <span>{i.qty}</span>
             <button type="button" onClick={() => changeQty(n, 1)}>+</button>
           </div>
-          <button type="button" className={styles.removeButton} onClick={() => changeQty(n, -i.qty)}>🗑</button>
         </div>
       ))}
 
-      <h3>Итого: {total} ₸</h3>
-      <input placeholder="Адрес доставки" value={address} onChange={(e) => setAddress(e.target.value)} required />
+      <h4>Дополните свой заказ</h4>
+      <div className={styles.extras}>
+        {Object.values(DISH_CATALOG).filter((d) => !cart.some((i) => i.name === d.name)).slice(0, 6).map((d) => (
+          <button type="button" key={d.name} onClick={() => { setCartOpen(false); openDishModal(d); }}>
+            <img src={d.image} alt="" /><span>{d.name}</span><b>{d.price}</b>
+          </button>
+        ))}
+      </div>
+
       <input type="tel" placeholder="Номер телефона" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-      <button type="submit" className={styles.submitButton} disabled={!cart.length}>Заказать в WhatsApp</button>
+      <button type="submit" className={styles.submitButton} disabled={!cart.length}>
+        <span>Оформить заказ</span><span>{total} ₸</span>
+      </button>
     </form>
   </div>
 )}
