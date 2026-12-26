@@ -284,31 +284,31 @@ export default function Home() {
   const [quantity, setQuantity] = useState(1);
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
-  const [selectedDay, setSelectedDay] = useState<DayKey>(() => {
-  const dayIndex = new Date().getDay(); // 0 = Вс, 1 = Пн ... 6 = Сб
-  const map: DayKey[] = [
-    "monday",
-    "tuesday",
-    "wednesday",
-    "thursday",
-    "friday",
-    "saturday",
-  ];
-  return map[dayIndex];
-});
+  const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
+  const [todayFormatted, setTodayFormatted] = useState<string>("");
 
-const [todayFormatted, setTodayFormatted] = useState<string>("");
+  useEffect(() => {
+    const now = new Date();
+    const dayIndex = now.getDay(); // 0 = Вс, 1 = Пн ... 6 = Сб
+    const map: DayKey[] = [
+      "monday", // В воскресенье открываем Понедельник
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+    ];
+    setSelectedDay(map[dayIndex]);
 
-useEffect(() => {
-  const now = new Date();
-  const formatted = now.toLocaleDateString("ru-RU", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  setTodayFormatted(formatted);
-}, []);
+    const formatted = now.toLocaleDateString("ru-RU", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    setTodayFormatted(formatted);
+  }, []);
 
   useEffect(() => {
     const dayIndex = new Date().getDay();
