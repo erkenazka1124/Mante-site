@@ -306,14 +306,18 @@ const changeQty = (index: number, delta: number) =>
   window.open(`https://wa.me/77073123580?text=${encodeURIComponent(message)}`, "_blank");
 };
 return (
-    <main className={styles.page}>
-      {/* HEADER */}
-      <header className={styles.header}>
-        href="#home" className={styles.logo}
-          <img src="/logo.png" alt="" className={styles.logoImg} />
-            MANTÈ
+  <main className={styles.page}>
+    {/* HEADER */}
+    <header className={styles.header}>
+      <a href="#home" className={styles.logo}>
+        <img src="/logo.png" alt="" className={styles.logoImg} />
+        <span>
+          MANTÈ
+          <small>ДОМАШНЯЯ КУХНЯ</small>
+        </span>
+      </a>
 
-        <nav className={styles.nav}>
+      <nav className={styles.nav}>
           <a href="#home" className={styles.active}>Главная</a>
           <a href="#menu">Меню</a>
           <a href="#advantages">Преимущества</a>
