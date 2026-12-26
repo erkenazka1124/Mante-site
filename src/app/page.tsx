@@ -480,44 +480,43 @@ return (
   })}
 </div>
       
-          <div className={styles.menuGrid}>
-            {currentDishes.filter(Boolean).map((item, index) => (
-              <article
-                className={styles.dishCard}
-                key={item.name}
-                onClick={() => openDishModal(item)}
-                style={{ cursor: "pointer" }}
-              >
-                <div className={styles.dishImage}>
-                  <img src={item.image} alt={item.name} />
-                  <span className={styles.dishTag}>{item.tag}</span>
-                  <span className={styles.dishNumber}>0{index + 1}</span>
+         <div className={styles.menuGrid}>
+          {currentDishes.filter(Boolean).map((item, index) => (
+            <article
+              className={styles.dishCard}
+              key={item.name}
+              onClick={() => openDishModal(item)}
+              style={{ cursor: "pointer" }}
+            >
+              <div className={styles.dishImage}>
+                <img src={item.image} alt={item.name} />
+                <span className={styles.dishTag}>{item.tag}</span>
+                <span className={styles.dishNumber}>0{index + 1}</span>
+              </div>
+
+              <div className={styles.dishInfo}>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.description}</p>
                 </div>
 
-                <div className={styles.dishInfo}>
-                  <div>
-                    <h3>{item.name}</h3>
-                    <p>{item.description}</p>
-                  </div>
-
-                  <div className={styles.dishBottom}>
-                    <strong>{item.price}</strong>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openDishModal(item);
-                      }}
-                      aria-label={`Подробнее о ${item.name}`}
-                    >
-                      +
-                    </button>
-                  </div>
+                <div className={styles.dishBottom}>
+                  <strong>{item.price}</strong>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openDishModal(item);
+                    }}
+                    aria-label={"Подробнее о " + item.name}
+                  >
+                    +
+                  </button>
                 </div>
-              </article>
-            ))}
-          </div>
-        )
+              </div>
+            </article>
+          ))}
+        </div>
 
         <div className={styles.menuFooter}>
           <span>КАЖДОЕ БЛЮДО — С ЧАСТИЧКОЙ ДОМАШНЕГО ТЕПЛА</span>

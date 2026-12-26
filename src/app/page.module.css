@@ -983,3 +983,11 @@
   color: #7f1d1d;
   background: rgba(127, 29, 29, 0.15);
 }
+
+.dishInfo p {
+  display: block;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
