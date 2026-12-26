@@ -14,6 +14,7 @@ interface Dish {
   image: string;
   sauces?: string[];
   garnishes?: string[];
+  fillings?: string[];
 }
 
 type DayKey =
@@ -121,6 +122,7 @@ const DISH_CATALOG: Record<string, Dish> = {
     fullDescription: "Горячие пирожки с золотистой корочкой и мягким тестом. Внутри ароматный ливер или нежная картошка.",
     ingredients: ["Тесто", "Ливер или картофель"],
     price: "300 ₸", tag: "Свежая выпечка", image: "/pirozhki.jpg",
+    fillings: ["Картофель", "Ливер"],
   },
   stuffedPeppers: {
     name: "Фаршированный перец и голубцы",
@@ -232,6 +234,7 @@ const [cart, setCart] = useState<{ name: string; extra: string; price: number; q
 const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const [selectedSauce, setSelectedSauce] = useState("Без соуса");
   const [selectedGarnish, setSelectedGarnish] = useState("");
+  const [selectedFilling, setSelectedFilling] = useState("");
 
   const [dish, setDish] = useState("Домашние манты");
   const [orderSauce, setOrderSauce] = useState("Без соуса");
@@ -273,10 +276,15 @@ const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
     setSelectedSauce(item.sauces ? item.sauces[0] : "");
     setSelectedGarnish(item.garnishes ? item.garnishes[0] : "");
     setModalQty(1);
+    setSelectedFilling(item.fillings?.[0] ?? "");
   };
 
   const addToCart = (item: Dish) => {
-  const extra = [item.garnishes ? selectedGarnish : "", item.sauces ? selectedSauce : ""].filter(Boolean).join(", ");
+  const extra = [
+  item.fillings ? selectedFilling : "",
+  item.garnishes ? selectedGarnish : "",
+  item.sauces ? selectedSauce : "",
+].filter(Boolean).join(", ");
   const price = Number(item.price.replace(/\D/g, ""));
   setCart((prev) =>
     prev.some((i) => i.name === item.name && i.extra === extra)
@@ -628,6 +636,7 @@ return (
         </div>
 
         {[
+        { title: "Начинка", list: activeDish.fillings, value: selectedFilling, set: setSelectedFilling },
           { title: "Гарнир", list: activeDish.garnishes, value: selectedGarnish, set: setSelectedGarnish },
           { title: "Соус", list: activeDish.sauces, value: selectedSauce, set: setSelectedSauce },
         ].map((g) => g.list && (
