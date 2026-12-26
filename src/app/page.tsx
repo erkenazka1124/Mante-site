@@ -332,6 +332,8 @@ return (
     🛒 {cart.reduce((s, i) => s + i.qty, 0)}
   </button>
 </div>
+    </header>
+
       {/* HERO */}
       <section className={styles.hero} id="home">
         <div className={styles.heroContent}>
