@@ -284,7 +284,7 @@ export default function Home() {
   const [quantity, setQuantity] = useState(1);
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
-  const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
+const [selectedDay, setSelectedDay] = useState<DayKey>("monday");
   const [todayFormatted, setTodayFormatted] = useState<string>("");
 
   useEffect(() => {
@@ -309,20 +309,6 @@ export default function Home() {
     });
     setTodayFormatted(formatted);
   }, []);
-
-  useEffect(() => {
-    const dayIndex = new Date().getDay();
-    const map: DayKey[] = [
-      "monday",
-      "tuesday",
-      "wednesday",
-      "thursday",
-      "friday",
-      "saturday",
-    ];
-    setSelectedDay(map[dayIndex]);
-  }, []);
-
   const currentDishes = WEEKLY_MENU[selectedDay];
   const currentDayLabel =
     DAYS.find((d) => d.key === selectedDay)?.label || "Понедельник";
