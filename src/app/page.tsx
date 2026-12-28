@@ -550,9 +550,11 @@ return (
 
 
 <AppBlock />
+<OrderForm cart={cart} total={total} changeQty={changeQty} />
 
 
-
+   
+   {/* FOOTER */}
      <footer className={styles.footer} id="contacts">
   <div className={styles.footerMain}>
     <a href="#home" className={styles.logo}>
@@ -571,7 +573,6 @@ return (
     <a href="#home">НАВЕРХ ↑</a>
   </div>
 </footer>
-
    {activeDish && (
   <div className={styles.modalOverlay} onClick={() => setActiveDish(null)}>
     <div className={styles.sheet} onClick={(e) => e.stopPropagation()}>
