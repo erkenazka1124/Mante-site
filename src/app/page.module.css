@@ -1224,3 +1224,12 @@
 .way { display: flex; flex-direction: column; align-items: center; background: var(--card); border: 1px solid #ffffff15; border-radius: 20px; padding: 28px; }
 .way p { flex: 1; color: var(--muted); line-height: 1.7; margin: 12px 0 24px; }
 .way .primaryButton { border: 0; cursor: pointer; }
+.page .insta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 34px; text-align: left; border: 2px solid transparent; border-radius: 26px; background: linear-gradient(120deg, #24161f, #191b18 60%) padding-box, linear-gradient(45deg, #fa7e1e, #d62976, #962fbf, #4f5bd5) border-box; transition: .3s; }
+.page .insta:hover { transform: translateY(-5px); box-shadow: 0 18px 50px #d6297655; }
+.insta img { width: 96px; height: 96px; border-radius: 24px; }
+.insta div { flex: 1; min-width: 220px; }
+.insta b { font: 800 28px 'Manrope', sans-serif; }
+.insta p { margin: 8px 0; color: #cbd5e1; line-height: 1.6; }
+.insta small { color: var(--muted); }
+.instaGo { padding: 15px 26px; border-radius: 50px; color: #fff; font-weight: 700; background: linear-gradient(45deg, #fa7e1e, #d62976, #4f5bd5); transition: .3s; }
+.insta:hover .instaGo { transform: scale(1.07); }

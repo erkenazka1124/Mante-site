@@ -532,12 +532,14 @@ return (
   </div>
 
   <div className={styles.socials}>
-  <a className={styles.instaCard} href="https://www.instagram.com/mante.kz?gwpx=MTRic2lpejBxc3ZkOA==" target="_blank" rel="noreferrer">
-  <img src="/instagram.png" alt="Instagram" width={54} height={54} />
+  <a className={styles.insta} href="https://www.instagram.com/mante.kz?gwpx=MTRic2lpejBxc3ZkOA==" target="_blank" rel="noreferrer">
+  <img src="/instagram.png" alt="Instagram" />
   <div>
     <b>@mante.kz</b>
-    <small>Выкладываем процесс приготовления и заказы</small>
+    <p>Загляните на нашу кухню: показываем, как лепим манты, готовим обеды и собираем ваши заказы.</p>
+    <small>Нажмите на карточку, чтобы перейти</small>
   </div>
+  <span className={styles.instaGo}>Перейти в Instagram →</span>
 </a>
   </div>
 </section>
