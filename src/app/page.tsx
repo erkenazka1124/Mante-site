@@ -1,5 +1,6 @@
 "use client";
 
+import AppBlock from "./components/AppBlock";
 import { useState, useEffect } from "react";
 import styles from "./page.module.css";
 
@@ -562,14 +563,7 @@ return (
   </div>
 </section>
 
-<section className={styles.appBlock}>
-  <div>
-    <h2>Скачайте наше приложение</h2>
-    <p><b>Android:</b> в Chrome нажмите ⋮ → «Добавить на главный экран».</p>
-    <p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран „Домой“».</p>
-  </div>
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://https://mante-site.vercel.app/" alt="QR-код сайта" />
-</section>
+<AppBlock />
 
       {/* FOOTER */}
       <footer className={styles.footer} id="contacts">
