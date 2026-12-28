@@ -1233,3 +1233,4 @@
 .insta small { color: var(--muted); }
 .instaGo { padding: 15px 26px; border-radius: 50px; color: #fff; font-weight: 700; background: linear-gradient(45deg, #fa7e1e, #d62976, #4f5bd5); transition: .3s; }
 .insta:hover .instaGo { transform: scale(1.07); }
+.insta img { object-view-box: inset(15%); }
