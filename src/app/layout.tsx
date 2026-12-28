@@ -24,7 +24,7 @@ export default function RootLayout({
       className={inter.variable}
       style={{ "--font-heading": "var(--font-body)" } as React.CSSProperties}
     >
-      <body className={inter.variable}>
+      <body className={inter.variable} style={{ margin: 0, background: "#10110f" }}>
         <InstallBanner />
         {children}
       </body>

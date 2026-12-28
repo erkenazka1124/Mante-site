@@ -1218,3 +1218,9 @@
 .story .storyPhotos img { width: 100%; aspect-ratio: 3 / 4; margin: 0; }
 .storyVideo { aspect-ratio: 4 / 3; max-height: none; }
 @media (max-width: 800px) { .story { grid-template-columns: 1fr; gap: 28px; margin-bottom: 52px; } }
+.orderWays { padding: 90px 8%; text-align: center; }
+.orderWays h2 { font: 800 40px/1.2 'Manrope', sans-serif; margin: 16px 0 32px; }
+.wayGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.way { display: flex; flex-direction: column; align-items: center; background: var(--card); border: 1px solid #ffffff15; border-radius: 20px; padding: 28px; }
+.way p { flex: 1; color: var(--muted); line-height: 1.7; margin: 12px 0 24px; }
+.way .primaryButton { border: 0; cursor: pointer; }
