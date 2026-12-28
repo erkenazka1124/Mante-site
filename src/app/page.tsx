@@ -548,34 +548,29 @@ return (
 </section>
 
 
-<OrderForm cart={cart} total={total} changeQty={changeQty} />
+
 <AppBlock />
 
 
-      {/* FOOTER */}
-      <footer className={styles.footer} id="contacts">
-        <div className={styles.footerMain}>
-          <a href="#home" className={styles.logo}>
-            <span className={styles.logoIcon}>✳️</span>
-            <span>
-              MANTÈ
-              <small>ДОМАШНЯЯ КУХНЯ</small>
-            </span>
-          </a>
 
-          <p>Домашний вкус, который объединяет. Пн–Сб, Вс — выходной.</p>
-
-          <a href="#order" className={styles.footerButton}>
-            Сделать заказ 
-          </a>
-        </div>
-
-        <div className={styles.footerBottom}>
-          <span>© 2026 MANTÈ. Все права защищены.</span>
-          <span>Сделано с любовью ✳️</span>
-          <a href="#home">НАВЕРХ ↑</a>
-        </div>
-      </footer>
+     <footer className={styles.footer} id="contacts">
+  <div className={styles.footerMain}>
+    <a href="#home" className={styles.logo}>
+      <img src="/logo.png" alt="" className={styles.logoImg} />
+      <span>MANTÈ<small>ДОМАШНЯЯ КУХНЯ</small></span>
+    </a>
+    <p>
+      📞 <a href="tel:+77073123580">+7 707 312 35 80</a><br />
+      ✉️ <a href="mailto:ваша@почта.com">ваша@почта.com</a><br />
+      📸 <a href="https://instagram.com/mante.kz" target="_blank" rel="noreferrer">@mante.kz</a>
+    </p>
+    <p>Астана. Пн–Сб 09:00–18:00<br />Воскресенье выходной</p>
+  </div>
+  <div className={styles.footerBottom}>
+    <span>© 2026 MANTÈ. Все права защищены.</span>
+    <a href="#home">НАВЕРХ ↑</a>
+  </div>
+</footer>
 
    {activeDish && (
   <div className={styles.modalOverlay} onClick={() => setActiveDish(null)}>
