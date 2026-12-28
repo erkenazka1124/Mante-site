@@ -492,7 +492,19 @@ return (
 <section className={styles.aboutUs} id="about">
   <span className={styles.sectionLabel}>О НАС</span>
   <h2>О нашей <span>кухне</span></h2>
-<p>Мы готовим настоящую домашнюю еду, такую, какую делают для своей семьи. Никаких полуфабрикатов и вчерашних заготовок: каждое утро начинаем со свежих продуктов.</p>
+<div className={styles.story}>
+ <div className={styles.storyPhotos}>
+  <img src="/hands.jpg" alt="Руки лепят манты" />
+  <img src="/steam.jpg" alt="Манты готовятся на пару" />
+</div>
+  <div>
+    <span className={styles.sectionLabel}>ГОРЯЧАЯ И ДОМАШНЯЯ</span>
+    <h3>Готовим так, как для своих</h3>
+    <p>Фарш для мантов и котлет крутим сами. Тесто замешиваем и раскатываем вручную.</p>
+    <p>Начинаем готовить утром, в день доставки. Перед отправкой упаковываем блюда горячими в закрытые контейнеры.</p>
+    <a href="#menu" className={styles.primaryButton}>Смотреть меню →</a>
+  </div>
+</div>
 <p>Сочные манты, қазы-қарта, қуырдақ и домашние обеды с гарнирами на выбор. Меню меняется по дням недели, чтобы обеды не приедались.</p>
 
   <div className={styles.tiles}>

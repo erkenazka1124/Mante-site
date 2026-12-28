@@ -1205,3 +1205,11 @@
 .appBlock { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; margin: 40px 8%; padding: 40px; background: var(--card); border-radius: 24px; }
 .appBlock p { color: var(--muted); }
 .appBlock img { background: #fff; padding: 10px; border-radius: 16px; }
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; align-items: center; text-align: left; margin-bottom: 48px; }
+.story img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+.story h3 { font: 800 clamp(28px, 3vw, 40px)/1.2 'Manrope', sans-serif; margin: 14px 0 20px; }
+.story p { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.story a { margin-top: 12px; }
+.storyPhotos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.story .storyPhotos img { aspect-ratio: 3 / 4; }
+.story .storyPhotos img:last-child { margin-top: 32px; }
