@@ -2,6 +2,7 @@
 
 import AppBlock from "./components/AppBlock";
 import OrderForm from "./components/OrderForm";
+import HelpButton from "./components/HelpButton";
 import { useState, useEffect } from "react";
 import styles from "./page.module.css";
 
@@ -546,23 +547,6 @@ return (
   </div>
 </section>
 
-      {/* ORDER */}
-<section className={styles.orderWays} id="order">
-  <span className={styles.sectionLabel}>КАК ЗАКАЗАТЬ</span>
-  <h2>Два простых способа</h2>
-  <div className={styles.wayGrid}>
-    <div className={styles.way}>
-      <h3>1. Через корзину на сайте</h3>
-      <p>Выберите блюда в меню и добавьте их в корзину. Откройте корзину вверху, укажите адрес и телефон и нажмите «Заказать». Готовый заказ откроется в WhatsApp, останется его отправить.</p>
-      <button type="button" className={styles.primaryButton} onClick={() => setCartOpen(true)}>Открыть корзину</button>
-    </div>
-    <div className={styles.way}>
-      <h3>2. Напрямую в WhatsApp</h3>
-      <p>Напишите нам, какие блюда и сколько порций вы хотите, ваш адрес и удобное время. Мы ответим и подтвердим заказ.</p>
-      <a className={styles.primaryButton} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">Написать нам</a>
-    </div>
-  </div>
-</section>
 
 <OrderForm cart={cart} total={total} changeQty={changeQty} />
 <AppBlock />
@@ -693,19 +677,8 @@ return (
   </div>
 )}
 
-<button type="button" className={styles.helpButton} onClick={() => setHelpOpen(!helpOpen)} aria-label="Помощь">?</button>
-{helpOpen && (
-  <div className={styles.helpBox}>
-    <b>Как заказать</b>
-    <ol>
-      <li>Выберите день недели в меню.</li>
-      <li>Нажмите на блюдо и добавьте его в корзину.</li>
-      <li>Нажмите «Корзина» вверху.</li>
-      <li>Укажите адрес и телефон, нажмите «Заказать».</li>
-      <li>Отправьте сообщение в WhatsApp.</li>
-    </ol>
-  </div>
-)}
+<HelpButton />
+  
     </main>
   );
 }

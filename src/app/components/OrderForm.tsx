@@ -34,6 +34,10 @@ export default function OrderForm({ cart, total, changeQty }: Props) {
 
   return (
     <section className={s.wrap} id="checkout">
+        <div className={s.head}>
+  <small>ОФОРМЛЕНИЕ ЗАКАЗА</small>
+  <h2>Почти <span>готово</span> 🍽</h2>
+</div>
       <div className={s.box}>
         <h3>Ваша корзина</h3>
         {!cart.length && <p>Пока пусто. <a href="#menu">Выберите блюдо →</a></p>}
@@ -46,6 +50,8 @@ export default function OrderForm({ cart, total, changeQty }: Props) {
           </div>
         ))}
       </div>
+
+
 
       <form className={s.box} onSubmit={send}>
         <h3>Данные для доставки</h3>
