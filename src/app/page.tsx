@@ -532,14 +532,13 @@ return (
   </div>
 
   <div className={styles.socials}>
-    <a className={styles.instaCard} href="https://instagram.com/ВАШ_АККАУНТ" target="_blank" rel="noreferrer">
-      <span>📸</span>
-      <div><b>Мы в Instagram</b><small>Фото блюд и меню</small></div>
-    </a>
-    <a className={styles.waCard} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">
-      <span>💬</span>
-      <div><b>Написать в WhatsApp</b><small>Подробности и заказ</small></div>
-    </a>
+  <a className={styles.instaCard} href="https://www.instagram.com/mante.kz?gwpx=MTRic2lpejBxc3ZkOA==" target="_blank" rel="noreferrer">
+  <img src="/instagram.png" alt="Instagram" width={54} height={54} />
+  <div>
+    <b>@mante.kz</b>
+    <small>Выкладываем процесс приготовления и заказы</small>
+  </div>
+</a>
   </div>
 </section>
 
