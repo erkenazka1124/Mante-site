@@ -492,48 +492,49 @@ return (
 <section className={styles.aboutUs} id="about">
   <span className={styles.sectionLabel}>О НАС</span>
   <h2>О нашей <span>кухне</span></h2>
-<div className={styles.story}>
- <div className={styles.storyPhotos}>
-  <img src="/hands.jpg" alt="Руки лепят манты" />
-  <img src="/steam.jpg" alt="Манты готовятся на пару" />
-</div>
-<div className={styles.story}>
-  <div>
-    <span className={styles.sectionLabel}>СВЕЖЕЕ КАЖДЫЙ ДЕНЬ</span>
-    <h3>Вчерашнее не разогреваем</h3>
-    <p>Утром берём продукты, днём готовим и в тот же день доставляем.</p>
-    <p>Меню меняется по дням недели, чтобы обеды не приедались.</p>
-    <a href="#menu" className={styles.primaryButton}>Меню на сегодня →</a>
+
+  <div className={styles.story}>
+    <div className={styles.storyPhotos}>
+      <img src="/hands.jpg" alt="Руки лепят манты" />
+      <img src="/steam.jpg" alt="Манты готовятся на пару" />
+    </div>
+    <div>
+      <span className={styles.sectionLabel}>ГОРЯЧАЯ И ДОМАШНЯЯ</span>
+      <h3>Готовим так, как для своих</h3>
+      <p>Фарш для мантов и котлет крутим сами. Тесто замешиваем и раскатываем вручную.</p>
+      <p>Перед отправкой упаковываем блюда горячими в закрытые контейнеры.</p>
+      <a href="#menu" className={styles.primaryButton}>Смотреть меню →</a>
+    </div>
   </div>
-  <video className={styles.storyVideo} src="/fresh.mp4" controls muted loop autoPlay playsInline />
-</div>
-  <div>
-    <span className={styles.sectionLabel}>ГОРЯЧАЯ И ДОМАШНЯЯ</span>
-    <h3>Готовим так, как для своих</h3>
-    <p>Фарш для мантов и котлет крутим сами. Тесто замешиваем и раскатываем вручную.</p>
-    <p>Начинаем готовить утром, в день доставки. Перед отправкой упаковываем блюда горячими в закрытые контейнеры.</p>
-    <a href="#menu" className={styles.primaryButton}>Смотреть меню →</a>
+
+  <div className={styles.story}>
+    <div>
+      <span className={styles.sectionLabel}>СВЕЖЕЕ КАЖДЫЙ ДЕНЬ</span>
+      <h3>Вчерашнее не разогреваем</h3>
+      <p>Утром берём продукты, днём готовим и в тот же день доставляем.</p>
+      <p>Меню меняется по дням недели, чтобы обеды не приедались.</p>
+      <a href="#menu" className={styles.primaryButton}>Меню на сегодня →</a>
+    </div>
+    <video className={styles.storyVideo} src="/fresh.mp4" controls muted loop autoPlay playsInline />
   </div>
-</div>
-<p>Сочные манты, қазы-қарта, қуырдақ и домашние обеды с гарнирами на выбор. Меню меняется по дням недели, чтобы обеды не приедались.</p>
 
   <div className={styles.tiles}>
-    {[
-      { icon: "🕘", title: "09:00–18:00", text: "Пн–Сб. Воскресенье выходной", color: "#ffd84d" },
-      { icon: "🚗", title: "Доставка", text: "По Астане", color: "#6fd3ff" },
-    ].map((t) => (
-      <div key={t.title} className={styles.tile}>
-        <span>{t.icon}</span>
-        <h3>{t.title}</h3>
-        <p>{t.text}</p>
-      </div>
-    ))}
+    <div className={styles.tile}>
+      <span>🕘</span>
+      <h3>09:00–18:00</h3>
+      <p>Пн–Сб. Воскресенье выходной</p>
+    </div>
+    <div className={styles.tile}>
+      <span>🚗</span>
+      <h3>Доставка</h3>
+      <p>По Астане</p>
+    </div>
   </div>
 
   <div className={styles.socials}>
     <a className={styles.instaCard} href="https://instagram.com/ВАШ_АККАУНТ" target="_blank" rel="noreferrer">
       <span>📸</span>
-      <div><b>Мы в Instagram</b><small>@ВАШ_АККАУНТ: фото блюд и меню</small></div>
+      <div><b>Мы в Instagram</b><small>Фото блюд и меню</small></div>
     </a>
     <a className={styles.waCard} href="https://wa.me/77073123580" target="_blank" rel="noreferrer">
       <span>💬</span>

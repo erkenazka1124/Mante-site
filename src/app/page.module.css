@@ -1214,3 +1214,7 @@
 .story .storyPhotos img { aspect-ratio: 3 / 4; }
 .story .storyPhotos img:last-child { margin-top: 32px; }
 .storyVideo { width: 100%; max-height: 540px; border-radius: 22px; background: #000; object-fit: cover; }
+.story { grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1100px; margin: 0 auto 72px; }
+.story .storyPhotos img { width: 100%; aspect-ratio: 3 / 4; margin: 0; }
+.storyVideo { aspect-ratio: 4 / 3; max-height: none; }
+@media (max-width: 800px) { .story { grid-template-columns: 1fr; gap: 28px; margin-bottom: 52px; } }
