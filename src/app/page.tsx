@@ -527,7 +527,7 @@ return (
     <div className={styles.tile}>
       <span>🚗</span>
       <h3>Доставка</h3>
-      <p>По Астане</p>
+      <p>По Астане. Бесплатно при заказе от 3000 ₸, при меньшей сумме платная.</p>
     </div>
   </div>
 
@@ -700,6 +700,7 @@ return (
       </div>
 
       <input type="tel" placeholder="Номер телефона" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+      <p>{total >= 5000 ? "🚗 Доставка бесплатная" : `До бесплатной доставки: ${5000 - total} ₸`}</p>
       <button type="submit" className={styles.submitButton} disabled={!cart.length}>
         <span>Оформить заказ</span><span>{total} ₸</span>
       </button>
