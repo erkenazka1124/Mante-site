@@ -1213,3 +1213,4 @@
 .storyPhotos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .story .storyPhotos img { aspect-ratio: 3 / 4; }
 .story .storyPhotos img:last-child { margin-top: 32px; }
+.storyVideo { width: 100%; max-height: 540px; border-radius: 22px; background: #000; object-fit: cover; }

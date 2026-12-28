@@ -497,6 +497,16 @@ return (
   <img src="/hands.jpg" alt="Руки лепят манты" />
   <img src="/steam.jpg" alt="Манты готовятся на пару" />
 </div>
+<div className={styles.story}>
+  <div>
+    <span className={styles.sectionLabel}>СВЕЖЕЕ КАЖДЫЙ ДЕНЬ</span>
+    <h3>Вчерашнее не разогреваем</h3>
+    <p>Утром берём продукты, днём готовим и в тот же день доставляем.</p>
+    <p>Меню меняется по дням недели, чтобы обеды не приедались.</p>
+    <a href="#menu" className={styles.primaryButton}>Меню на сегодня →</a>
+  </div>
+  <video className={styles.storyVideo} src="/fresh.mp4" controls muted loop autoPlay playsInline />
+</div>
   <div>
     <span className={styles.sectionLabel}>ГОРЯЧАЯ И ДОМАШНЯЯ</span>
     <h3>Готовим так, как для своих</h3>
@@ -509,8 +519,6 @@ return (
 
   <div className={styles.tiles}>
     {[
-      { icon: "🔥", title: "Горячая и домашняя", text: "Готовим как для своей семьи", color: "#ff8a4c" },
-      { icon: "🥬", title: "Свежее каждый день", text: "Каждый день готовим заново", color: "#b6f15b" },
       { icon: "🕘", title: "09:00–18:00", text: "Пн–Сб. Воскресенье выходной", color: "#ffd84d" },
       { icon: "🚗", title: "Доставка", text: "По Астане", color: "#6fd3ff" },
     ].map((t) => (
