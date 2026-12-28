@@ -564,7 +564,9 @@ return (
   </div>
 </section>
 
+<OrderForm cart={cart} total={total} changeQty={changeQty} />
 <AppBlock />
+
 
       {/* FOOTER */}
       <footer className={styles.footer} id="contacts">
