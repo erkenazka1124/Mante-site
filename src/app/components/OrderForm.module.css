@@ -1,0 +1,17 @@
+.wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; padding: 0 8% 60px; color: #f4f4ef; }
+.wrap * { box-sizing: border-box; }
+.box { background: #191b18; border: 1px solid #ffffff15; border-radius: 20px; padding: 28px; }
+.box h3 { margin: 0 0 18px; font-size: 22px; }
+.box p { color: #a6a89f; }
+.box input { width: 100%; margin-bottom: 10px; padding: 14px; background: #252821; color: #fff; border: 1px solid #ffffff16; border-radius: 10px; font: inherit; }
+.box button { border: 0; border-radius: 10px; padding: 9px 14px; background: #252821; color: #f4f4ef; cursor: pointer; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ffffff15; }
+.row span { flex: 1; }
+.tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+.tabs button { flex: 1; padding: 13px; }
+.box .tabs .on, .box .send { background: #b6f15b; color: #151712; font-weight: 800; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.total { display: flex; justify-content: space-between; margin-top: 10px; font-size: 20px; }
+.box .send { width: 100%; padding: 16px; }
+.send:disabled { opacity: .5; }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; padding: 0 5% 40px; } }

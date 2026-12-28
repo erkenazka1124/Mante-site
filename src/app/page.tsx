@@ -1,6 +1,7 @@
 "use client";
 
 import AppBlock from "./components/AppBlock";
+import OrderForm from "./components/OrderForm";
 import { useState, useEffect } from "react";
 import styles from "./page.module.css";
 
@@ -657,18 +658,12 @@ return (
 
 {cartOpen && (
   <div className={styles.drawerBack} onClick={() => setCartOpen(false)}>
-    <form className={`${styles.orderForm} ${styles.drawer}`} onClick={(e) => e.stopPropagation()}
-      onSubmit={(e) => { e.preventDefault(); if (cart.length) makeOrder(); }}>
+    <div className={`${styles.orderForm} ${styles.drawer}`} onClick={(e) => e.stopPropagation()}>
       <div className={styles.cartHead}>
         <h3>Мой заказ</h3>
         <button type="button" onClick={() => setCart([])} aria-label="Очистить">🗑</button>
         <button type="button" onClick={() => setCartOpen(false)} aria-label="Закрыть">✕</button>
       </div>
-      <div className={styles.tabs}>
-        <button type="button" className={delivery ? styles.tabOn : ""} onClick={() => setDelivery(true)}>Доставка</button>
-        <button type="button" className={!delivery ? styles.tabOn : ""} onClick={() => setDelivery(false)}>Самовывоз</button>
-      </div>
-      {delivery && <input placeholder="📍 Адрес доставки" value={address} onChange={(e) => setAddress(e.target.value)} required />}
 
       {cart.length === 0 && <p>Корзина пока пустая.</p>}
       {cart.map((i, n) => (
@@ -685,21 +680,14 @@ return (
         </div>
       ))}
 
-      <h4>Дополните свой заказ</h4>
-      <div className={styles.extras}>
-        {Object.values(DISH_CATALOG).filter((d) => !cart.some((i) => i.name === d.name)).slice(0, 6).map((d) => (
-          <button type="button" key={d.name} onClick={() => { setCartOpen(false); openDishModal(d); }}>
-            <img src={d.image} alt="" /><span>{d.name}</span><b>{d.price}</b>
-          </button>
-        ))}
-      </div>
-
-      <input type="tel" placeholder="Номер телефона" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-      <p>{total >= 5000 ? "🚗 Доставка бесплатная" : `До бесплатной доставки: ${5000 - total} ₸`}</p>
-      <button type="submit" className={styles.submitButton} disabled={!cart.length}>
+      <button type="button" className={styles.submitButton} disabled={!cart.length}
+        onClick={() => {
+          setCartOpen(false);
+          document.getElementById("checkout")?.scrollIntoView({ behavior: "smooth" });
+        }}>
         <span>Оформить заказ</span><span>{total} ₸</span>
       </button>
-    </form>
+    </div>
   </div>
 )}
 
