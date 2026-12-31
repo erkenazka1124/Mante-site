@@ -563,7 +563,7 @@ return (
     </a>
     <p>
       📞 <a href="tel:+77073123580">+7 707 312 35 80</a><br />
-      ✉️ <a href="mailto:ваша@почта.com">ваша@почта.com</a><br />
+      ✉️ <a href="mailto:gulmiraagimbekova485@gmail.com">gulmiraagimbekova485@gmail.com</a><br />
       📸 <a href="https://instagram.com/mante.kz" target="_blank" rel="noreferrer">@mante.kz</a>
     </p>
     <p>Астана. Пн–Сб 09:00–18:00<br />Воскресенье выходной</p>
